@@ -12,7 +12,8 @@
         <div class="auth-box">
             <div class="auth-logo">⚽ TurfGo</div>
             <div class="auth-sub">Book your turf, hassle free.</div>
-            <form action="player/dashboard.html" method="POST">
+            <div id="loginMsg" class="alert" hidden></div>
+            <form id="loginForm" action="player/dashboard.html" method="POST" novalidate>
                 <div class="form-group">
                     <label for="email">Email Address</label>
                     <input type="email" id="email" name="email" required placeholder="you@example.com">
@@ -20,6 +21,7 @@
                 <div class="form-group">
                     <label for="password">Password</label>
                     <input type="password" id="password" name="password" required placeholder="••••••••">
+                    <button type="button" id="togglePassword" class="btn btn-sm btn-outline" style="margin-top:6px;">Show Password</button>
                 </div>
                 <div class="form-group">
                     <label for="role">Role (Select Portal to Open)</label>
@@ -28,6 +30,7 @@
                         <option value="manager">Turf Manager</option>
                         <option value="admin">Admin</option>
                     </select>
+                    <div class="field-hint" id="roleHint">Opens: player/dashboard.html</div>
                 </div>
                 <div class="form-group">
                     <label for="remember">
@@ -47,6 +50,7 @@
             </div>
         </div>
     </div>
+    <script src="js/public-forms.js"></script>
 </body>
 
 </html>

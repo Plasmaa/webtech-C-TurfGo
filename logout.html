@@ -16,7 +16,8 @@
                 <strong>Logged Out Successfully</strong>
                 <p>You have been safely logged out of your TurfGo session.</p>
             </div>
-            <form action="index.html" method="POST">
+            <div id="feedbackMsg" class="alert" hidden></div>
+            <form id="feedbackForm" action="index.html" method="POST" novalidate>
                 <div class="form-group">
                     <label>How was your TurfGo session?</label>
                     <label for="rating_excellent">
@@ -34,6 +35,7 @@
                     <label for="feedback">Feedback or Suggestions</label>
                     <textarea id="feedback" name="feedback" rows="3" cols="36"
                         placeholder="Share your booking or turf experience (optional)..."></textarea>
+                    <div class="field-hint" id="feedbackCount">0 / 300 characters</div>
                 </div>
                 <div class="form-group">
                     <input type="submit" value="Submit Feedback" class="btn btn-block">
@@ -46,6 +48,7 @@
             </div>
         </div>
     </div>
+    <script src="js/public-forms.js"></script>
 </body>
 
 </html>

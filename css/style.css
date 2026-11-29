@@ -82,12 +82,14 @@ a {
 }
 
 .form-group input,
-.form-group select {
+.form-group select,
+.form-group textarea {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 14px;
+  font-family: inherit;
 }
 
 .form-group input[type="checkbox"],
@@ -97,7 +99,8 @@ a {
 }
 
 .form-group input:focus,
-.form-group select:focus {
+.form-group select:focus,
+.form-group textarea:focus {
   outline: none;
   border-color: var(--primary);
 }
@@ -479,4 +482,44 @@ th {
   .content {
     padding: 18px;
   }
+}
+
+.auth-box-wide {
+  width: 440px;
+  max-width: 95vw;
+  margin: 24px 0;
+}
+
+.form-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 18px 0;
+}
+
+.form-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.inline-note {
+  background: var(--primary-light);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.input-error {
+  border-color: var(--danger) !important;
+}
+
+[hidden] {
+  display: none !important;
 }

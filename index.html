@@ -48,9 +48,10 @@
                 </section>
                 <section class="card">
                     <h3 class="card-title">Quick Turf Availability Search</h3>
-                    <form action="player/book-turf.html" method="GET" class="filter-bar">
+                    <form id="turfSearchForm" action="player/book-turf.html" method="GET" class="filter-bar" novalidate>
                         <select name="location" id="search_location" aria-label="Location">
-                            <option value="">All Locations (Dhaka)</option>
+                            <option value="">-- Select Location --</option>
+                            <option value="all">All Locations (Dhaka)</option>
                             <option value="mirpur">Mirpur, Dhaka</option>
                             <option value="banani">Banani, Dhaka</option>
                             <option value="uttara">Uttara, Dhaka</option>
@@ -59,7 +60,7 @@
                             <option value="football">Football / Futsal</option>
                             <option value="cricket">Cricket</option>
                         </select>
-                        <input type="date" id="search_date" name="date" value="2026-10-26" required>
+                        <input type="date" id="search_date" name="date" required>
                         <select name="time_slot" id="search_time_slot" aria-label="Preferred Time">
                             <option value="">Any Time Slot</option>
                             <option value="morning">Morning (6:00 AM - 12:00 PM)</option>
@@ -70,6 +71,7 @@
                         <input type="submit" value="Check Availability" class="btn">
                         <input type="reset" value="Reset" class="btn btn-outline">
                     </form>
+                    <div id="searchMsg" class="alert" hidden></div>
                 </section>
                 <section class="card">
                     <h3 class="card-title">Portal Access &amp; Navigation</h3>
@@ -104,6 +106,7 @@
             </main>
         </div>
     </div>
+    <script src="js/public-forms.js"></script>
 </body>
 
 </html>

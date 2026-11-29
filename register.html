@@ -9,10 +9,42 @@
 
 <body>
     <div class="auth-wrapper">
-        <div class="auth-box">
+        <div class="auth-box auth-box-wide">
             <div class="auth-logo">⚽ TurfGo</div>
             <div class="auth-sub">Create a Player Account</div>
-            <form action="login.html" method="POST">
+
+            <div class="form-section-title">Step 1 (Optional): Apply Promo / Referral Code or Register Team</div>
+            <div id="teamMsg" class="alert" hidden></div>
+            <form id="teamPromoForm" action="register.html" method="POST" novalidate>
+                <div class="form-group">
+                    <label for="team_name">Team / Squad Name</label>
+                    <input type="text" id="team_name" name="team_name" placeholder="e.g. Dhaka Strikers">
+                </div>
+                <div class="form-group">
+                    <label for="team_size">Squad Size</label>
+                    <select id="team_size" name="team_size">
+                        <option value="5-a-side">5-a-side (5-7 players)</option>
+                        <option value="7-a-side">7-a-side (7-10 players)</option>
+                        <option value="11-a-side">11-a-side (11+ players)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="promo_code">Promo / Referral Code</label>
+                    <input type="text" id="promo_code" name="promo_code" placeholder="e.g. TURF10, NEWPLAYER, CAPTAIN20, or REF-1234">
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Apply Team / Promo Code" class="btn btn-block">
+                </div>
+            </form>
+
+            <hr class="form-divider">
+
+            <div class="form-section-title">Step 2: Player Account Details</div>
+            <div id="regMsg" class="alert" hidden></div>
+            <form id="registrationForm" action="login.html" method="POST" novalidate>
+                <input type="hidden" id="applied_team_name" name="applied_team_name" value="">
+                <input type="hidden" id="applied_promo_code" name="applied_promo_code" value="">
+                <div id="linkedNote" class="inline-note" hidden></div>
                 <div class="form-group">
                     <label for="name">Full Name</label>
                     <input type="text" id="name" name="name" required placeholder="e.g. Zarif">
@@ -45,6 +77,7 @@
                 <div class="form-group">
                     <label for="password">Password <small>(Minimum 6 characters)</small></label>
                     <input type="password" id="password" name="password" required minlength="6">
+                    <div class="field-hint" id="passwordStrength">Strength: -</div>
                 </div>
                 <div class="form-group">
                     <label for="confirm_password">Confirm Password</label>
@@ -69,6 +102,7 @@
             </div>
         </div>
     </div>
+    <script src="js/public-forms.js"></script>
 </body>
 
 </html>
