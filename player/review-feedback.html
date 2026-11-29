@@ -5,91 +5,6 @@
     <meta charset="UTF-8">
     <title>Turf Review & Feedback - TurfGo</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .error-msg {
-            color: #b91c1c;
-            font-size: 12px;
-            margin-top: 4px;
-            display: none;
-        }
-        .form-group.has-error input,
-        .form-group.has-error select,
-        .form-group.has-error textarea {
-            border-color: #dc2626;
-        }
-        .form-group.has-error .error-msg {
-            display: block;
-        }
-        .form-group.is-valid input,
-        .form-group.is-valid select,
-        .form-group.is-valid textarea {
-            border-color: #16a34a;
-        }
-        .form-group textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 14px;
-            font-family: "Segoe UI", Arial, sans-serif;
-            resize: vertical;
-            min-height: 100px;
-        }
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-        .char-count {
-            font-size: 11px;
-            color: var(--text-muted);
-            text-align: right;
-            margin-top: 4px;
-        }
-
-        /* Star Rating */
-        .star-rating {
-            display: flex;
-            gap: 6px;
-            padding: 8px 0;
-        }
-        .star-rating .star {
-            font-size: 28px;
-            cursor: pointer;
-            color: #d1d5db;
-            transition: color 0.15s;
-            user-select: none;
-        }
-        .star-rating .star.active {
-            color: #f59e0b;
-        }
-        .star-rating .star:hover,
-        .star-rating .star:hover ~ .star {
-            color: #fbbf24;
-        }
-
-        .radio-group {
-            display: flex;
-            gap: 18px;
-            padding: 8px 0;
-        }
-        .radio-group label {
-            font-weight: 400;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .success-box {
-            background: #dcfce7;
-            color: #15803d;
-            padding: 14px 18px;
-            border-radius: 10px;
-            margin-bottom: 18px;
-            font-size: 14px;
-            display: none;
-        }
-    </style>
 </head>
 
 <body class="theme-player">
@@ -123,7 +38,7 @@
                     <h1>Rate &amp; Review a Turf</h1>
                 </div>
 
-                <div class="success-box" id="successMsg">
+                <div id="successMsg" style="background:#dcfce7; color:#15803d; padding:14px 18px; border-radius:10px; margin-bottom:18px; font-size:14px; display:none;">
                     ✅ Thank you for your feedback! Your review has been submitted and will help other players.
                 </div>
 
@@ -131,7 +46,7 @@
                     <h3 class="card-title">Turf Review & Feedback Form</h3>
                     <form id="reviewForm" novalidate>
                         <!-- Select Turf -->
-                        <div class="form-group" id="fg-turf">
+                        <div class="form-group">
                             <label for="rev_turf">Select Turf <span style="color:#dc2626">*</span></label>
                             <select id="rev_turf" name="turf">
                                 <option value="">-- Select a Turf --</option>
@@ -139,48 +54,48 @@
                                 <option value="Victory Turf">Victory Turf - Banani, Dhaka</option>
                                 <option value="Play Arena">Play Arena - Uttara, Dhaka</option>
                             </select>
-                            <div class="error-msg" id="err-turf">Please select a turf to review.</div>
+                            <div id="err-turf" style="color:#b91c1c; font-size:12px; margin-top:4px; display:none;">Please select a turf to review.</div>
                         </div>
 
                         <!-- Star Rating -->
-                        <div class="form-group" id="fg-rating">
+                        <div class="form-group">
                             <label>Rating <span style="color:#dc2626">*</span></label>
-                            <div class="star-rating" id="starRating">
-                                <span class="star" data-value="1">★</span>
-                                <span class="star" data-value="2">★</span>
-                                <span class="star" data-value="3">★</span>
-                                <span class="star" data-value="4">★</span>
-                                <span class="star" data-value="5">★</span>
+                            <div id="starRating" style="display:flex; gap:6px; padding:8px 0;">
+                                <span class="star" data-value="1" style="font-size:28px; cursor:pointer; color:#d1d5db; transition:color 0.15s; user-select:none;">★</span>
+                                <span class="star" data-value="2" style="font-size:28px; cursor:pointer; color:#d1d5db; transition:color 0.15s; user-select:none;">★</span>
+                                <span class="star" data-value="3" style="font-size:28px; cursor:pointer; color:#d1d5db; transition:color 0.15s; user-select:none;">★</span>
+                                <span class="star" data-value="4" style="font-size:28px; cursor:pointer; color:#d1d5db; transition:color 0.15s; user-select:none;">★</span>
+                                <span class="star" data-value="5" style="font-size:28px; cursor:pointer; color:#d1d5db; transition:color 0.15s; user-select:none;">★</span>
                             </div>
                             <input type="hidden" id="rev_rating" name="rating" value="0">
-                            <div class="error-msg" id="err-rating">Please select a rating between 1 and 5 stars.</div>
+                            <div id="err-rating" style="color:#b91c1c; font-size:12px; margin-top:4px; display:none;">Please select a rating between 1 and 5 stars.</div>
                         </div>
 
                         <!-- Review Title -->
-                        <div class="form-group" id="fg-title">
+                        <div class="form-group">
                             <label for="rev_title">Review Title <span style="color:#dc2626">*</span></label>
                             <input type="text" id="rev_title" name="title" placeholder="e.g. Great ground, loved the floodlights!" maxlength="60">
-                            <div class="char-count"><span id="titleCount">0</span>/60 characters</div>
-                            <div class="error-msg" id="err-title">Review title is required (max 60 characters).</div>
+                            <div id="titleCount" style="font-size:11px; color:#64748b; text-align:right; margin-top:4px;">0/60 characters</div>
+                            <div id="err-title" style="color:#b91c1c; font-size:12px; margin-top:4px; display:none;">Review title is required (max 60 characters).</div>
                         </div>
 
                         <!-- Detailed Comment -->
-                        <div class="form-group" id="fg-comment">
+                        <div class="form-group">
                             <label for="rev_comment">Detailed Comment <span style="color:#dc2626">*</span></label>
-                            <textarea id="rev_comment" name="comment" placeholder="Write your detailed review here (20-300 characters)..." maxlength="300"></textarea>
-                            <div class="char-count"><span id="commentCount">0</span>/300 characters (min 20)</div>
-                            <div class="error-msg" id="err-comment">Comment must be between 20 and 300 characters.</div>
+                            <textarea id="rev_comment" name="comment" placeholder="Write your detailed review here (20-300 characters)..." maxlength="300" style="width:100%; padding:10px 12px; border:1px solid #e2e8f0; border-radius:8px; font-size:14px; font-family:'Segoe UI',Arial,sans-serif; resize:vertical; min-height:100px;"></textarea>
+                            <div id="commentCount" style="font-size:11px; color:#64748b; text-align:right; margin-top:4px;">0/300 characters (min 20)</div>
+                            <div id="err-comment" style="color:#b91c1c; font-size:12px; margin-top:4px; display:none;">Comment must be between 20 and 300 characters.</div>
                         </div>
 
                         <!-- Would you play here again? -->
-                        <div class="form-group" id="fg-again">
+                        <div class="form-group">
                             <label>Would you play here again? <span style="color:#dc2626">*</span></label>
-                            <div class="radio-group">
-                                <label><input type="radio" name="play_again" value="Yes"> Yes, definitely!</label>
-                                <label><input type="radio" name="play_again" value="Maybe"> Maybe</label>
-                                <label><input type="radio" name="play_again" value="No"> No</label>
+                            <div style="display:flex; gap:18px; padding:8px 0;">
+                                <label style="font-weight:400; font-size:14px; display:flex; align-items:center; gap:4px;"><input type="radio" name="play_again" value="Yes"> Yes, definitely!</label>
+                                <label style="font-weight:400; font-size:14px; display:flex; align-items:center; gap:4px;"><input type="radio" name="play_again" value="Maybe"> Maybe</label>
+                                <label style="font-weight:400; font-size:14px; display:flex; align-items:center; gap:4px;"><input type="radio" name="play_again" value="No"> No</label>
                             </div>
-                            <div class="error-msg" id="err-again">Please select an option.</div>
+                            <div id="err-again" style="color:#b91c1c; font-size:12px; margin-top:4px; display:none;">Please select an option.</div>
                         </div>
 
                         <input type="submit" value="Submit Review" class="btn btn-block">
@@ -228,116 +143,107 @@
 
     <script>
         (function () {
-            const form = document.getElementById('reviewForm');
-            const successMsg = document.getElementById('successMsg');
-            const stars = document.querySelectorAll('#starRating .star');
-            const ratingInput = document.getElementById('rev_rating');
-            const titleInput = document.getElementById('rev_title');
-            const commentInput = document.getElementById('rev_comment');
-            const titleCount = document.getElementById('titleCount');
-            const commentCount = document.getElementById('commentCount');
+            var form = document.getElementById('reviewForm');
+            var successMsg = document.getElementById('successMsg');
+            var stars = document.querySelectorAll('#starRating .star');
+            var ratingInput = document.getElementById('rev_rating');
+            var titleInput = document.getElementById('rev_title');
+            var commentInput = document.getElementById('rev_comment');
+            var titleCountEl = document.getElementById('titleCount');
+            var commentCountEl = document.getElementById('commentCount');
 
-            // Star rating click handler
+            // Star rating click — DOM manipulation: update hidden input + inline style colors
             stars.forEach(function (star) {
                 star.addEventListener('click', function () {
-                    const val = parseInt(this.getAttribute('data-value'));
+                    var val = parseInt(this.getAttribute('data-value'));
                     ratingInput.value = val;
                     stars.forEach(function (s) {
-                        if (parseInt(s.getAttribute('data-value')) <= val) {
-                            s.classList.add('active');
-                        } else {
-                            s.classList.remove('active');
-                        }
+                        s.style.color = (parseInt(s.getAttribute('data-value')) <= val) ? '#f59e0b' : '#d1d5db';
                     });
                 });
 
-                // Hover effect
+                // Hover effect — inline style manipulation
                 star.addEventListener('mouseenter', function () {
-                    const val = parseInt(this.getAttribute('data-value'));
+                    var val = parseInt(this.getAttribute('data-value'));
                     stars.forEach(function (s) {
-                        if (parseInt(s.getAttribute('data-value')) <= val) {
-                            s.style.color = '#fbbf24';
-                        } else {
-                            s.style.color = '';
-                        }
+                        s.style.color = (parseInt(s.getAttribute('data-value')) <= val) ? '#fbbf24' : '#d1d5db';
                     });
                 });
             });
 
             document.getElementById('starRating').addEventListener('mouseleave', function () {
+                var currentVal = parseInt(ratingInput.value);
                 stars.forEach(function (s) {
-                    s.style.color = '';
+                    s.style.color = (parseInt(s.getAttribute('data-value')) <= currentVal) ? '#f59e0b' : '#d1d5db';
                 });
             });
 
-            // Character counters
+            // Live character counters — DOM textContent manipulation
             titleInput.addEventListener('input', function () {
-                titleCount.textContent = this.value.length;
+                titleCountEl.textContent = this.value.length + '/60 characters';
             });
             commentInput.addEventListener('input', function () {
-                commentCount.textContent = this.value.length;
+                commentCountEl.textContent = this.value.length + '/300 characters (min 20)';
             });
 
-            function setError(id) {
-                document.getElementById(id).classList.add('has-error');
-                document.getElementById(id).classList.remove('is-valid');
+            function setError(inputId, errId) {
+                document.getElementById(inputId).style.borderColor = '#dc2626';
+                document.getElementById(errId).style.display = 'block';
             }
-            function setValid(id) {
-                document.getElementById(id).classList.remove('has-error');
-                document.getElementById(id).classList.add('is-valid');
-            }
-            function resetField(id) {
-                document.getElementById(id).classList.remove('has-error', 'is-valid');
+
+            function setValid(inputId, errId) {
+                document.getElementById(inputId).style.borderColor = '#16a34a';
+                document.getElementById(errId).style.display = 'none';
             }
 
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
-                let isValid = true;
+                var isValid = true;
 
                 // 1. Select Turf
-                const turf = document.getElementById('rev_turf').value;
-                if (!turf) { setError('fg-turf'); isValid = false; } else { setValid('fg-turf'); }
+                if (!document.getElementById('rev_turf').value) {
+                    setError('rev_turf', 'err-turf'); isValid = false;
+                } else { setValid('rev_turf', 'err-turf'); }
 
                 // 2. Rating — 1 to 5
-                const rating = parseInt(ratingInput.value);
+                var rating = parseInt(ratingInput.value);
                 if (rating < 1 || rating > 5) {
-                    setError('fg-rating'); isValid = false;
-                } else {
-                    setValid('fg-rating');
-                }
+                    document.getElementById('err-rating').style.display = 'block'; isValid = false;
+                } else { document.getElementById('err-rating').style.display = 'none'; }
 
                 // 3. Review Title — required, max 60 chars
-                const title = titleInput.value.trim();
+                var title = titleInput.value.trim();
                 if (!title || title.length > 60) {
-                    setError('fg-title'); isValid = false;
-                } else {
-                    setValid('fg-title');
-                }
+                    setError('rev_title', 'err-title'); isValid = false;
+                } else { setValid('rev_title', 'err-title'); }
 
                 // 4. Comment — 20 to 300 characters
-                const comment = commentInput.value.trim();
+                var comment = commentInput.value.trim();
                 if (comment.length < 20 || comment.length > 300) {
-                    setError('fg-comment'); isValid = false;
+                    document.getElementById('rev_comment').style.borderColor = '#dc2626';
+                    document.getElementById('err-comment').style.display = 'block'; isValid = false;
                 } else {
-                    setValid('fg-comment');
+                    document.getElementById('rev_comment').style.borderColor = '#16a34a';
+                    document.getElementById('err-comment').style.display = 'none';
                 }
 
                 // 5. Would you play again?
-                const again = document.querySelector('input[name="play_again"]:checked');
-                if (!again) {
-                    setError('fg-again'); isValid = false;
-                } else {
-                    setValid('fg-again');
-                }
+                if (!document.querySelector('input[name="play_again"]:checked')) {
+                    document.getElementById('err-again').style.display = 'block'; isValid = false;
+                } else { document.getElementById('err-again').style.display = 'none'; }
 
                 if (isValid) {
                     successMsg.style.display = 'block';
                     form.reset();
                     ratingInput.value = '0';
-                    stars.forEach(function (s) { s.classList.remove('active'); });
-                    titleCount.textContent = '0';
-                    commentCount.textContent = '0';
-                    ['fg-turf', 'fg-rating', 'fg-title', 'fg-comment', 'fg-again'].forEach(resetField);
+                    stars.forEach(function (s) { s.style.color = '#d1d5db'; });
+                    titleCountEl.textContent = '0/60 characters';
+                    commentCountEl.textContent = '0/300 characters (min 20)';
+                    ['rev_turf','rev_title'].forEach(function(id) { document.getElementById(id).style.borderColor = ''; });
+                    document.getElementById('rev_comment').style.borderColor = '';
+                    ['err-turf','err-rating','err-title','err-comment','err-again'].forEach(function(id) {
+                        document.getElementById(id).style.display = 'none';
+                    });
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
             });

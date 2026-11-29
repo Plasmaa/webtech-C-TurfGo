@@ -5,47 +5,6 @@
     <meta charset="UTF-8">
     <title>Find an Opponent - TurfGo</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .error-msg {
-            color: #b91c1c;
-            font-size: 12px;
-            margin-top: 4px;
-            display: none;
-        }
-        .form-group.has-error input,
-        .form-group.has-error select {
-            border-color: #dc2626;
-        }
-        .form-group.has-error .error-msg {
-            display: block;
-        }
-        .form-group.is-valid input,
-        .form-group.is-valid select {
-            border-color: #16a34a;
-        }
-        .radio-group {
-            display: flex;
-            gap: 18px;
-            padding: 8px 0;
-            flex-wrap: wrap;
-        }
-        .radio-group label {
-            font-weight: 400;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-        .success-box {
-            background: #dcfce7;
-            color: #15803d;
-            padding: 14px 18px;
-            border-radius: 10px;
-            margin-bottom: 18px;
-            font-size: 14px;
-            display: none;
-        }
-    </style>
 </head>
 
 <body class="theme-player">
@@ -79,7 +38,7 @@
                     <h1>Matchmaking &amp; Challenge Request</h1>
                 </div>
 
-                <div class="success-box" id="successMsg">
+                <div id="successMsg" style="background:#dcfce7; color:#15803d; padding:14px 18px; border-radius:10px; margin-bottom:18px; font-size:14px; display:none;">
                     ✅ Matchmaking request submitted! Other teams in your area will be notified. Check back soon for responses.
                 </div>
 
@@ -87,14 +46,14 @@
                     <h3 class="card-title">Find an Opponent / Matchmaking Form</h3>
                     <form id="opponentForm" novalidate>
                         <!-- Team Name -->
-                        <div class="form-group" id="fg-team">
+                        <div class="form-group">
                             <label for="opp_team">Team Name <span style="color:#dc2626">*</span></label>
                             <input type="text" id="opp_team" name="team" placeholder="e.g. Dhaka Warriors (min 3 characters)">
-                            <div class="error-msg" id="err-team">Team name must be at least 3 characters.</div>
+                            <div id="err-team" style="color:#b91c1c; font-size:12px; margin-top:4px; display:none;">Team name must be at least 3 characters.</div>
                         </div>
 
                         <!-- Match Format -->
-                        <div class="form-group" id="fg-format">
+                        <div class="form-group">
                             <label for="opp_format">Match Format <span style="color:#dc2626">*</span></label>
                             <select id="opp_format" name="format">
                                 <option value="">-- Select Format --</option>
@@ -102,39 +61,39 @@
                                 <option value="7v7">7v7</option>
                                 <option value="11v11">11v11</option>
                             </select>
-                            <div class="error-msg" id="err-format">Please select a match format.</div>
+                            <div id="err-format" style="color:#b91c1c; font-size:12px; margin-top:4px; display:none;">Please select a match format.</div>
                         </div>
 
                         <!-- Preferred Area -->
-                        <div class="form-group" id="fg-area">
+                        <div class="form-group">
                             <label for="opp_area">Preferred Area / Location <span style="color:#dc2626">*</span></label>
                             <input type="text" id="opp_area" name="area" placeholder="e.g. Mirpur, Dhaka">
-                            <div class="error-msg" id="err-area">Please enter your preferred location.</div>
+                            <div id="err-area" style="color:#b91c1c; font-size:12px; margin-top:4px; display:none;">Please enter your preferred location.</div>
                         </div>
 
                         <!-- Match Date -->
-                        <div class="form-group" id="fg-date">
+                        <div class="form-group">
                             <label for="opp_date">Match Date <span style="color:#dc2626">*</span></label>
                             <input type="date" id="opp_date" name="date">
-                            <div class="error-msg" id="err-date">Match date must be today or a future date.</div>
+                            <div id="err-date" style="color:#b91c1c; font-size:12px; margin-top:4px; display:none;">Match date must be today or a future date.</div>
                         </div>
 
                         <!-- Skill Level -->
-                        <div class="form-group" id="fg-skill">
+                        <div class="form-group">
                             <label>Skill Level <span style="color:#dc2626">*</span></label>
-                            <div class="radio-group">
-                                <label><input type="radio" name="skill" value="Casual"> Casual</label>
-                                <label><input type="radio" name="skill" value="Intermediate"> Intermediate</label>
-                                <label><input type="radio" name="skill" value="Competitive"> Competitive</label>
+                            <div style="display:flex; gap:18px; padding:8px 0; flex-wrap:wrap;">
+                                <label style="font-weight:400; font-size:14px; display:flex; align-items:center; gap:4px;"><input type="radio" name="skill" value="Casual"> Casual</label>
+                                <label style="font-weight:400; font-size:14px; display:flex; align-items:center; gap:4px;"><input type="radio" name="skill" value="Intermediate"> Intermediate</label>
+                                <label style="font-weight:400; font-size:14px; display:flex; align-items:center; gap:4px;"><input type="radio" name="skill" value="Competitive"> Competitive</label>
                             </div>
-                            <div class="error-msg" id="err-skill">Please select a skill level.</div>
+                            <div id="err-skill" style="color:#b91c1c; font-size:12px; margin-top:4px; display:none;">Please select a skill level.</div>
                         </div>
 
                         <!-- Contact Number -->
-                        <div class="form-group" id="fg-contact">
+                        <div class="form-group">
                             <label for="opp_contact">Contact Number <span style="color:#dc2626">*</span></label>
                             <input type="tel" id="opp_contact" name="contact" placeholder="e.g. 01712345678">
-                            <div class="error-msg" id="err-contact">Enter a valid 11-digit number starting with 01.</div>
+                            <div id="err-contact" style="color:#b91c1c; font-size:12px; margin-top:4px; display:none;">Enter a valid 11-digit number starting with 01.</div>
                         </div>
 
                         <input type="submit" value="Submit Match Request" class="btn btn-block">
@@ -158,91 +117,83 @@
 
     <script>
         (function () {
-            const form = document.getElementById('opponentForm');
-            const successMsg = document.getElementById('successMsg');
+            var form = document.getElementById('opponentForm');
+            var successMsg = document.getElementById('successMsg');
 
             // Set min date to today
-            const today = new Date().toISOString().split('T')[0];
+            var today = new Date().toISOString().split('T')[0];
             document.getElementById('opp_date').setAttribute('min', today);
 
-            function setError(id) {
-                document.getElementById(id).classList.add('has-error');
-                document.getElementById(id).classList.remove('is-valid');
+            function setError(inputId, errId, msg) {
+                document.getElementById(inputId).style.borderColor = '#dc2626';
+                var errEl = document.getElementById(errId);
+                if (msg) errEl.textContent = msg;
+                errEl.style.display = 'block';
             }
-            function setValid(id) {
-                document.getElementById(id).classList.remove('has-error');
-                document.getElementById(id).classList.add('is-valid');
+
+            function setValid(inputId, errId) {
+                document.getElementById(inputId).style.borderColor = '#16a34a';
+                document.getElementById(errId).style.display = 'none';
             }
-            function resetField(id) {
-                document.getElementById(id).classList.remove('has-error', 'is-valid');
+
+            function resetField(inputId, errId) {
+                document.getElementById(inputId).style.borderColor = '';
+                document.getElementById(errId).style.display = 'none';
             }
 
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
-                let isValid = true;
+                var isValid = true;
 
                 // 1. Team Name — min 3 chars, trimmed
-                const team = document.getElementById('opp_team').value.trim();
+                var team = document.getElementById('opp_team').value.trim();
                 if (team.length < 3) {
-                    setError('fg-team'); isValid = false;
-                } else {
-                    setValid('fg-team');
-                }
+                    setError('opp_team', 'err-team'); isValid = false;
+                } else { setValid('opp_team', 'err-team'); }
 
                 // 2. Match Format — must be selected
-                const format = document.getElementById('opp_format').value;
-                if (!format) {
-                    setError('fg-format'); isValid = false;
-                } else {
-                    setValid('fg-format');
-                }
+                if (!document.getElementById('opp_format').value) {
+                    setError('opp_format', 'err-format'); isValid = false;
+                } else { setValid('opp_format', 'err-format'); }
 
                 // 3. Preferred Area — not empty
-                const area = document.getElementById('opp_area').value.trim();
-                if (!area) {
-                    setError('fg-area'); isValid = false;
-                } else {
-                    setValid('fg-area');
-                }
+                if (!document.getElementById('opp_area').value.trim()) {
+                    setError('opp_area', 'err-area'); isValid = false;
+                } else { setValid('opp_area', 'err-area'); }
 
                 // 4. Match Date — today or future
-                const dateVal = document.getElementById('opp_date').value;
+                var dateVal = document.getElementById('opp_date').value;
                 if (!dateVal) {
-                    document.getElementById('err-date').textContent = 'Please select a match date.';
-                    setError('fg-date'); isValid = false;
+                    setError('opp_date', 'err-date', 'Please select a match date.'); isValid = false;
                 } else {
-                    const selected = new Date(dateVal);
-                    const now = new Date();
-                    now.setHours(0, 0, 0, 0);
+                    var selected = new Date(dateVal);
+                    var now = new Date(); now.setHours(0, 0, 0, 0);
                     if (selected < now) {
-                        document.getElementById('err-date').textContent = 'Match date must be today or a future date.';
-                        setError('fg-date'); isValid = false;
-                    } else {
-                        setValid('fg-date');
-                    }
+                        setError('opp_date', 'err-date', 'Match date must be today or a future date.'); isValid = false;
+                    } else { setValid('opp_date', 'err-date'); }
                 }
 
                 // 5. Skill Level — radio must be selected
-                const skill = document.querySelector('input[name="skill"]:checked');
-                if (!skill) {
-                    setError('fg-skill'); isValid = false;
-                } else {
-                    setValid('fg-skill');
-                }
+                if (!document.querySelector('input[name="skill"]:checked')) {
+                    document.getElementById('err-skill').style.display = 'block'; isValid = false;
+                } else { document.getElementById('err-skill').style.display = 'none'; }
 
                 // 6. Contact Number — 11-digit BD format
-                const contact = document.getElementById('opp_contact').value.trim();
-                const phoneRegex = /^01[3-9]\d{8}$/;
+                var contact = document.getElementById('opp_contact').value.trim();
+                var phoneRegex = /^01[3-9]\d{8}$/;
                 if (!phoneRegex.test(contact)) {
-                    setError('fg-contact'); isValid = false;
-                } else {
-                    setValid('fg-contact');
-                }
+                    setError('opp_contact', 'err-contact'); isValid = false;
+                } else { setValid('opp_contact', 'err-contact'); }
 
                 if (isValid) {
                     successMsg.style.display = 'block';
                     form.reset();
-                    ['fg-team', 'fg-format', 'fg-area', 'fg-date', 'fg-skill', 'fg-contact'].forEach(resetField);
+                    ['opp_team','opp_format','opp_area','opp_date','opp_contact'].forEach(function(id) {
+                        document.getElementById(id).style.borderColor = '';
+                    });
+                    ['err-team','err-format','err-area','err-date','err-skill','err-contact'].forEach(function(id) {
+                        document.getElementById(id).style.display = 'none';
+                    });
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
             });
