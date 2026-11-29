@@ -58,12 +58,10 @@ document.addEventListener("DOMContentLoaded", function () {
         var lRole = document.getElementById("role");
         var lMsg = document.getElementById("loginMsg");
         var toggleBtn = document.getElementById("togglePassword");
-        var roleHint = document.getElementById("roleHint");
         var routes = { player: "player/dashboard.html", manager: "manager/dashboard.html", admin: "admin/dashboard.html" };
 
         function syncRole() {
             loginForm.action = routes[lRole.value];
-            roleHint.textContent = "Opens: " + loginForm.action;
         }
         syncRole();
         lRole.addEventListener("change", syncRole);
@@ -138,6 +136,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         var rPass = document.getElementById("password");
         var passHint = document.getElementById("passwordStrength");
+        var rMsg = document.getElementById("regMsg");
+        var skipResetHide = false;
+
         rPass.addEventListener("input", function () {
             var v = rPass.value;
             passHint.textContent = !v ? "Strength: -" : (v.length >= 8 && /\d/.test(v) ? "Strength: Strong" : v.length >= 6 ? "Strength: Medium" : "Strength: Weak");
@@ -151,7 +152,6 @@ document.addEventListener("DOMContentLoaded", function () {
             var addr = document.getElementById("address");
             var conf = document.getElementById("confirm_password");
             var terms = document.getElementById("terms");
-            var rMsg = document.getElementById("regMsg");
 
             if (name.value.trim().length < 3) return markBad(name, rMsg, "Full name must be at least 3 characters.");
             if (!isEmail(email.value)) return markBad(email, rMsg, "Enter a valid email address.");
@@ -162,8 +162,19 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!terms.checked) return markBad(terms, rMsg, "You must agree to the terms of service.");
 
             showMsg(rMsg, "Account created for " + name.value.trim() + "! You can now login.", true);
+            skipResetHide = true;
             regForm.reset();
+            skipResetHide = false;
             passHint.textContent = "Strength: -";
+        });
+
+        regForm.addEventListener("reset", function () {
+            var shouldHide = !skipResetHide;
+            setTimeout(function () {
+                clearErrors();
+                passHint.textContent = "Strength: -";
+                if (shouldHide) rMsg.hidden = true;
+            }, 0);
         });
     }
 });
