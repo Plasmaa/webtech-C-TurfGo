@@ -5,38 +5,6 @@
     <meta charset="UTF-8">
     <title>Player Registration - TurfGo</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .error-msg {
-            color: #b91c1c;
-            font-size: 12px;
-            margin-top: 4px;
-            display: none;
-        }
-
-        .form-group.has-error input,
-        .form-group.has-error select {
-            border-color: #dc2626;
-        }
-
-        .form-group.has-error .error-msg {
-            display: block;
-        }
-
-        .form-group.is-valid input,
-        .form-group.is-valid select {
-            border-color: #16a34a;
-        }
-
-        .success-box {
-            background: #dcfce7;
-            color: #15803d;
-            padding: 14px 18px;
-            border-radius: 10px;
-            margin-bottom: 18px;
-            font-size: 14px;
-            display: none;
-        }
-    </style>
 </head>
 
 <body class="theme-player">
@@ -56,6 +24,7 @@
                 <a href="../logout.html">Logout</a>
             </nav>
         </aside>
+
         <div class="main">
             <header class="topbar">
                 <div class="topbar-title">Player Registration</div>
@@ -65,77 +34,66 @@
                     <div class="avatar">NP</div>
                 </div>
             </header>
+
             <main class="content">
                 <div class="page-header">
                     <h1>Create Your Player Account</h1>
                 </div>
 
-                <div class="success-box" id="successMsg">
-                    ✅ Registration successful! Welcome to TurfGo. You can now <a href="dashboard.html">go to your
-                        Dashboard</a>.
+                <div id="successBox" class="alert alert-success" style="display: none;">
+                    Registration successful! Welcome to TurfGo. <a href="dashboard.html" style="text-decoration: underline;">Go to Dashboard</a>
                 </div>
 
                 <section class="card">
                     <h3 class="card-title">Player Registration Form</h3>
                     <form id="registrationForm" novalidate>
-                        <!-- Full Name -->
-                        <div class="form-group" id="fg-name">
-                            <label for="reg_name">Full Name <span style="color:#dc2626">*</span></label>
+                        <div class="form-group">
+                            <label for="reg_name">Full Name <span style="color: #dc2626;">*</span></label>
                             <input type="text" id="reg_name" name="name" placeholder="e.g. JISAN AL BANNA">
-                            <div class="error-msg" id="err-name">Name must contain only letters and spaces.</div>
+                            <small id="err-name" style="color: #b91c1c; display: none; margin-top: 4px;"></small>
                         </div>
 
-                        <!-- Email -->
-                        <div class="form-group" id="fg-email">
-                            <label for="reg_email">Email Address <span style="color:#dc2626">*</span></label>
+                        <div class="form-group">
+                            <label for="reg_email">Email Address <span style="color: #dc2626;">*</span></label>
                             <input type="email" id="reg_email" name="email" placeholder="e.g. jisan@example.com">
-                            <div class="error-msg" id="err-email">Please enter a valid email (e.g. name@domain.com).
-                            </div>
+                            <small id="err-email" style="color: #b91c1c; display: none; margin-top: 4px;"></small>
                         </div>
 
-                        <!-- Phone -->
-                        <div class="form-group" id="fg-phone">
-                            <label for="reg_phone">Phone Number <span style="color:#dc2626">*</span></label>
+                        <div class="form-group">
+                            <label for="reg_phone">Phone Number <span style="color: #dc2626;">*</span></label>
                             <input type="tel" id="reg_phone" name="phone" placeholder="e.g. 01712345678">
-                            <div class="error-msg" id="err-phone">Phone must be 11 digits starting with 01 (e.g.
-                                01712345678).</div>
+                            <small id="err-phone" style="color: #b91c1c; display: none; margin-top: 4px;"></small>
                         </div>
 
-                        <!-- Password -->
-                        <div class="form-group" id="fg-password">
-                            <label for="reg_password">Password <span style="color:#dc2626">*</span></label>
-                            <input type="password" id="reg_password" name="password"
-                                placeholder="Min 8 chars, 1 uppercase, 1 number">
-                            <div class="error-msg" id="err-password">Password must be at least 8 characters with 1
-                                uppercase letter and 1 number.</div>
+                        <div class="form-group">
+                            <label for="reg_password">Password <span style="color: #dc2626;">*</span></label>
+                            <input type="password" id="reg_password" name="password" placeholder="Min 8 chars, 1 uppercase, 1 number">
+                            <small id="err-password" style="color: #b91c1c; display: none; margin-top: 4px;"></small>
                         </div>
 
-                        <!-- Confirm Password -->
-                        <div class="form-group" id="fg-confirm">
-                            <label for="reg_confirm">Confirm Password <span style="color:#dc2626">*</span></label>
-                            <input type="password" id="reg_confirm" name="confirm_password"
-                                placeholder="Re-type your password">
-                            <div class="error-msg" id="err-confirm">Passwords do not match.</div>
+                        <div class="form-group">
+                            <label for="reg_confirm">Confirm Password <span style="color: #dc2626;">*</span></label>
+                            <input type="password" id="reg_confirm" name="confirm_password" placeholder="Re-type your password">
+                            <small id="err-confirm" style="color: #b91c1c; display: none; margin-top: 4px;"></small>
                         </div>
 
-                        <!-- Preferred Sport -->
-                        <div class="form-group" id="fg-sport">
-                            <label for="reg_sport">Preferred Sport <span style="color:#dc2626">*</span></label>
+                        <div class="form-group">
+                            <label for="reg_sport">Preferred Sport <span style="color: #dc2626;">*</span></label>
                             <select id="reg_sport" name="sport">
                                 <option value="">-- Select a Sport --</option>
                                 <option value="Football">Football</option>
                                 <option value="Cricket">Cricket</option>
                                 <option value="Badminton">Badminton</option>
                             </select>
-                            <div class="error-msg" id="err-sport">Please select your preferred sport.</div>
+                            <small id="err-sport" style="color: #b91c1c; display: none; margin-top: 4px;"></small>
                         </div>
 
-                        <input type="submit" value="Register Account" class="btn btn-block">
+                        <button type="submit" class="btn btn-block">Register Account</button>
                     </form>
                 </section>
 
                 <section class="card">
-                    <p>Already have an account? <a href="../login.html">Login here &raquo;</a></p>
+                    <p>Already have an account? <a href="../login.html" style="color: var(--primary); font-weight: 600;">Login here &raquo;</a></p>
                 </section>
 
                 <footer class="empty-state">&copy; 2026 TurfGo - Player Portal.</footer>
@@ -144,99 +102,89 @@
     </div>
 
     <script>
-        (function () {
-            const form = document.getElementById('registrationForm');
-            const successMsg = document.getElementById('successMsg');
+        const form = document.getElementById("registrationForm");
+        const successBox = document.getElementById("successBox");
 
-            // Helper: set error state
-            function setError(fieldId, errId) {
-                document.getElementById(fieldId).classList.add('has-error');
-                document.getElementById(fieldId).classList.remove('is-valid');
+        function showError(inputEl, errId, message) {
+            const errEl = document.getElementById(errId);
+            inputEl.style.borderColor = "#dc2626";
+            errEl.textContent = message;
+            errEl.style.display = "block";
+        }
+
+        function showValid(inputEl, errId) {
+            const errEl = document.getElementById(errId);
+            inputEl.style.borderColor = "#16a34a";
+            errEl.style.display = "none";
+        }
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            let valid = true;
+
+            const nameEl = document.getElementById("reg_name");
+            const emailEl = document.getElementById("reg_email");
+            const phoneEl = document.getElementById("reg_phone");
+            const passEl = document.getElementById("reg_password");
+            const confirmEl = document.getElementById("reg_confirm");
+            const sportEl = document.getElementById("reg_sport");
+
+            const nameVal = nameEl.value.trim();
+            if (nameVal === "" || !/^[A-Za-z\s]+$/.test(nameVal)) {
+                showError(nameEl, "err-name", "Name must contain only letters and spaces.");
+                valid = false;
+            } else {
+                showValid(nameEl, "err-name");
             }
 
-            // Helper: set valid state
-            function setValid(fieldId) {
-                document.getElementById(fieldId).classList.remove('has-error');
-                document.getElementById(fieldId).classList.add('is-valid');
+            const emailVal = emailEl.value.trim();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+                showError(emailEl, "err-email", "Please enter a valid email address (name@domain.com).");
+                valid = false;
+            } else {
+                showValid(emailEl, "err-email");
             }
 
-            // Helper: reset state
-            function resetField(fieldId) {
-                document.getElementById(fieldId).classList.remove('has-error', 'is-valid');
+            const phoneVal = phoneEl.value.trim();
+            if (!/^01[3-9]\d{8}$/.test(phoneVal)) {
+                showError(phoneEl, "err-phone", "Phone must be 11 digits starting with 01.");
+                valid = false;
+            } else {
+                showValid(phoneEl, "err-phone");
             }
 
-            form.addEventListener('submit', function (e) {
-                e.preventDefault();
-                let isValid = true;
+            const passVal = passEl.value;
+            if (!/^(?=.*[A-Z])(?=.*\d).{8,}$/.test(passVal)) {
+                showError(passEl, "err-password", "Password must be at least 8 characters with 1 uppercase letter and 1 number.");
+                valid = false;
+            } else {
+                showValid(passEl, "err-password");
+            }
 
-                // 1. Full Name — only letters and spaces, not empty
-                const name = document.getElementById('reg_name').value.trim();
-                const nameRegex = /^[A-Za-z\s]+$/;
-                if (!name || !nameRegex.test(name)) {
-                    setError('fg-name');
-                    isValid = false;
-                } else {
-                    setValid('fg-name');
-                }
+            if (confirmEl.value === "" || confirmEl.value !== passVal) {
+                showError(confirmEl, "err-confirm", "Passwords do not match.");
+                valid = false;
+            } else {
+                showValid(confirmEl, "err-confirm");
+            }
 
-                // 2. Email — valid email pattern
-                const email = document.getElementById('reg_email').value.trim();
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!email || !emailRegex.test(email)) {
-                    setError('fg-email');
-                    isValid = false;
-                } else {
-                    setValid('fg-email');
-                }
+            if (sportEl.value === "") {
+                showError(sportEl, "err-sport", "Please select your preferred sport.");
+                valid = false;
+            } else {
+                showValid(sportEl, "err-sport");
+            }
 
-                // 3. Phone — 11 digits starting with 01
-                const phone = document.getElementById('reg_phone').value.trim();
-                const phoneRegex = /^01[3-9]\d{8}$/;
-                if (!phoneRegex.test(phone)) {
-                    setError('fg-phone');
-                    isValid = false;
-                } else {
-                    setValid('fg-phone');
-                }
-
-                // 4. Password — min 8 chars, 1 uppercase, 1 number
-                const password = document.getElementById('reg_password').value;
-                const passRegex = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
-                if (!passRegex.test(password)) {
-                    setError('fg-password');
-                    isValid = false;
-                } else {
-                    setValid('fg-password');
-                }
-
-                // 5. Confirm Password — must match
-                const confirm = document.getElementById('reg_confirm').value;
-                if (confirm !== password || !confirm) {
-                    setError('fg-confirm');
-                    isValid = false;
-                } else {
-                    setValid('fg-confirm');
-                }
-
-                // 6. Preferred Sport — must be selected
-                const sport = document.getElementById('reg_sport').value;
-                if (!sport) {
-                    setError('fg-sport');
-                    isValid = false;
-                } else {
-                    setValid('fg-sport');
-                }
-
-                // If all valid, show success
-                if (isValid) {
-                    successMsg.style.display = 'block';
-                    form.reset();
-                    // Reset all visual states
-                    ['fg-name', 'fg-email', 'fg-phone', 'fg-password', 'fg-confirm', 'fg-sport'].forEach(resetField);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-            });
-        })();
+            if (valid) {
+                successBox.style.display = "block";
+                form.reset();
+                [nameEl, emailEl, phoneEl, passEl, confirmEl, sportEl].forEach(function (el) {
+                    el.style.borderColor = "";
+                });
+            } else {
+                successBox.style.display = "none";
+            }
+        });
     </script>
 </body>
 

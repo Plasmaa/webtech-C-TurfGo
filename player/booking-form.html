@@ -5,52 +5,6 @@
     <meta charset="UTF-8">
     <title>Turf Slot Booking - TurfGo</title>
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .error-msg {
-            color: #b91c1c;
-            font-size: 12px;
-            margin-top: 4px;
-            display: none;
-        }
-
-        .form-group.has-error input,
-        .form-group.has-error select {
-            border-color: #dc2626;
-        }
-
-        .form-group.has-error .error-msg {
-            display: block;
-        }
-
-        .form-group.is-valid input,
-        .form-group.is-valid select {
-            border-color: #16a34a;
-        }
-
-        .radio-group {
-            display: flex;
-            gap: 18px;
-            padding: 8px 0;
-        }
-
-        .radio-group label {
-            font-weight: 400;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .success-box {
-            background: #dcfce7;
-            color: #15803d;
-            padding: 14px 18px;
-            border-radius: 10px;
-            margin-bottom: 18px;
-            font-size: 14px;
-            display: none;
-        }
-    </style>
 </head>
 
 <body class="theme-player">
@@ -70,6 +24,7 @@
                 <a href="../logout.html">Logout</a>
             </nav>
         </aside>
+
         <div class="main">
             <header class="topbar">
                 <div class="topbar-title">Turf Slot Booking</div>
@@ -79,78 +34,77 @@
                     <div class="avatar">JB</div>
                 </div>
             </header>
+
             <main class="content">
                 <div class="page-header">
                     <h1>Book Your Turf Slot</h1>
                 </div>
 
-                <div class="success-box" id="successMsg">
-                    ✅ Booking submitted successfully! Check <a href="my-bookings.html">My Bookings</a> for details.
+                <div id="successBox" class="alert alert-success" style="display: none;">
+                    Booking submitted successfully! <a href="my-bookings.html" style="text-decoration: underline;">View My Bookings</a>
                 </div>
 
                 <section class="card">
                     <h3 class="card-title">Turf Slot Booking Form</h3>
                     <form id="bookingForm" novalidate>
-                        <!-- Turf Name -->
-                        <div class="form-group" id="fg-turf">
-                            <label for="book_turf">Turf Name <span style="color:#dc2626">*</span></label>
+                        <div class="form-group">
+                            <label for="book_turf">Turf Name <span style="color: #dc2626;">*</span></label>
                             <select id="book_turf" name="turf">
                                 <option value="">-- Select a Turf --</option>
                                 <option value="Green Field">Green Field - Mirpur, Dhaka</option>
                                 <option value="Victory Turf">Victory Turf - Banani, Dhaka</option>
                                 <option value="Play Arena">Play Arena - Uttara, Dhaka</option>
                             </select>
-                            <div class="error-msg" id="err-turf">Please select a turf ground.</div>
+                            <small id="err-turf" style="color: #b91c1c; display: none; margin-top: 4px;"></small>
                         </div>
 
-                        <!-- Booking Date -->
-                        <div class="form-group" id="fg-date">
-                            <label for="book_date">Booking Date <span style="color:#dc2626">*</span></label>
+                        <div class="form-group">
+                            <label for="book_date">Booking Date <span style="color: #dc2626;">*</span></label>
                             <input type="date" id="book_date" name="date">
-                            <div class="error-msg" id="err-date">Booking date cannot be in the past.</div>
+                            <small id="err-date" style="color: #b91c1c; display: none; margin-top: 4px;"></small>
                         </div>
 
-                        <!-- Start Time -->
-                        <div class="form-group" id="fg-start">
-                            <label for="book_start">Start Time <span style="color:#dc2626">*</span></label>
+                        <div class="form-group">
+                            <label for="book_start">Start Time <span style="color: #dc2626;">*</span></label>
                             <input type="time" id="book_start" name="start_time">
-                            <div class="error-msg" id="err-start">Please select a start time.</div>
+                            <small id="err-start" style="color: #b91c1c; display: none; margin-top: 4px;"></small>
                         </div>
 
-                        <!-- End Time -->
-                        <div class="form-group" id="fg-end">
-                            <label for="book_end">End Time <span style="color:#dc2626">*</span></label>
+                        <div class="form-group">
+                            <label for="book_end">End Time <span style="color: #dc2626;">*</span></label>
                             <input type="time" id="book_end" name="end_time">
-                            <div class="error-msg" id="err-end">End time must be at least 1 hour after start time.</div>
+                            <small id="err-end" style="color: #b91c1c; display: none; margin-top: 4px;"></small>
                         </div>
 
-                        <!-- Number of Players -->
-                        <div class="form-group" id="fg-players">
-                            <label for="book_players">Number of Players <span style="color:#dc2626">*</span></label>
-                            <input type="number" id="book_players" name="players" placeholder="Between 10 and 22"
-                                min="10" max="22">
-                            <div class="error-msg" id="err-players">Number of players must be between 10 and 22.</div>
+                        <div class="form-group">
+                            <label for="book_players">Number of Players <span style="color: #dc2626;">*</span></label>
+                            <input type="number" id="book_players" name="players" placeholder="Between 10 and 22" min="10" max="22">
+                            <small id="err-players" style="color: #b91c1c; display: none; margin-top: 4px;"></small>
                         </div>
 
-                        <!-- Team Name -->
-                        <div class="form-group" id="fg-team">
-                            <label for="book_team">Team Name <span style="color:#dc2626">*</span></label>
+                        <div class="form-group">
+                            <label for="book_team">Team Name <span style="color: #dc2626;">*</span></label>
                             <input type="text" id="book_team" name="team" placeholder="e.g. Dhaka Fighters">
-                            <div class="error-msg" id="err-team">Team name is required.</div>
+                            <small id="err-team" style="color: #b91c1c; display: none; margin-top: 4px;"></small>
                         </div>
 
-                        <!-- Payment Method -->
-                        <div class="form-group" id="fg-payment">
-                            <label>Payment Method <span style="color:#dc2626">*</span></label>
-                            <div class="radio-group">
-                                <label><input type="radio" name="payment" value="bKash"> bKash</label>
-                                <label><input type="radio" name="payment" value="Nagad"> Nagad</label>
-                                <label><input type="radio" name="payment" value="Cash"> Cash at Venue</label>
+                        <div class="form-group">
+                            <label>Payment Method <span style="color: #dc2626;">*</span></label>
+                            <div style="display: flex; gap: 18px; padding: 6px 0;">
+                                <label style="font-weight: 400; font-size: 14px; display: flex; align-items: center; gap: 4px;">
+                                    <input type="radio" name="payment" value="bKash"> bKash
+                                </label>
+                                <label style="font-weight: 400; font-size: 14px; display: flex; align-items: center; gap: 4px;">
+                                    <input type="radio" name="payment" value="Nagad"> Nagad
+                                </label>
+                                <label style="font-weight: 400; font-size: 14px; display: flex; align-items: center; gap: 4px;">
+                                    <input type="radio" name="payment" value="Cash"> Cash at Venue
+                                </label>
                             </div>
-                            <div class="error-msg" id="err-payment">Please select a payment method.</div>
+                            <small id="err-payment" style="color: #b91c1c; display: none; margin-top: 4px;"></small>
                         </div>
 
-                        <input type="submit" value="Confirm Booking" class="btn btn-block">
+                        <button type="submit" class="btn btn-block">Confirm Booking</button>
                     </form>
                 </section>
 
@@ -160,97 +114,116 @@
     </div>
 
     <script>
-        (function () {
-            const form = document.getElementById('bookingForm');
-            const successMsg = document.getElementById('successMsg');
+        const bookingForm = document.getElementById("bookingForm");
+        const successBox = document.getElementById("successBox");
+        const dateInput = document.getElementById("book_date");
 
-            // Set min date to today
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('book_date').setAttribute('min', today);
+        // prevent past dates in date picker
+        dateInput.min = new Date().toISOString().split("T")[0];
 
-            function setError(id) {
-                document.getElementById(id).classList.add('has-error');
-                document.getElementById(id).classList.remove('is-valid');
+        function showError(inputEl, errId, message) {
+            const errEl = document.getElementById(errId);
+            if (inputEl) inputEl.style.borderColor = "#dc2626";
+            errEl.textContent = message;
+            errEl.style.display = "block";
+        }
+
+        function showValid(inputEl, errId) {
+            const errEl = document.getElementById(errId);
+            if (inputEl) inputEl.style.borderColor = "#16a34a";
+            errEl.style.display = "none";
+        }
+
+        function toMinutes(timeStr) {
+            const parts = timeStr.split(":");
+            return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+        }
+
+        bookingForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            let valid = true;
+
+            const turfEl = document.getElementById("book_turf");
+            const startEl = document.getElementById("book_start");
+            const endEl = document.getElementById("book_end");
+            const playersEl = document.getElementById("book_players");
+            const teamEl = document.getElementById("book_team");
+
+            if (turfEl.value === "") {
+                showError(turfEl, "err-turf", "Please select a turf ground.");
+                valid = false;
+            } else {
+                showValid(turfEl, "err-turf");
             }
-            function setValid(id) {
-                document.getElementById(id).classList.remove('has-error');
-                document.getElementById(id).classList.add('is-valid');
-            }
-            function resetField(id) {
-                document.getElementById(id).classList.remove('has-error', 'is-valid');
-            }
 
-            form.addEventListener('submit', function (e) {
-                e.preventDefault();
-                let isValid = true;
-
-                // 1. Turf Name
-                const turf = document.getElementById('book_turf').value;
-                if (!turf) { setError('fg-turf'); isValid = false; } else { setValid('fg-turf'); }
-
-                // 2. Booking Date — cannot be past
-                const dateVal = document.getElementById('book_date').value;
-                if (!dateVal) {
-                    document.getElementById('err-date').textContent = 'Please select a booking date.';
-                    setError('fg-date'); isValid = false;
+            if (dateInput.value === "") {
+                showError(dateInput, "err-date", "Please select a booking date.");
+                valid = false;
+            } else {
+                const picked = new Date(dateInput.value);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                if (picked < today) {
+                    showError(dateInput, "err-date", "Booking date cannot be in the past.");
+                    valid = false;
                 } else {
-                    const selected = new Date(dateVal);
-                    const now = new Date();
-                    now.setHours(0, 0, 0, 0);
-                    if (selected < now) {
-                        document.getElementById('err-date').textContent = 'Booking date cannot be in the past.';
-                        setError('fg-date'); isValid = false;
-                    } else {
-                        setValid('fg-date');
-                    }
+                    showValid(dateInput, "err-date");
                 }
+            }
 
-                // 3. Start Time
-                const startTime = document.getElementById('book_start').value;
-                if (!startTime) { setError('fg-start'); isValid = false; } else { setValid('fg-start'); }
+            if (startEl.value === "") {
+                showError(startEl, "err-start", "Please select a start time.");
+                valid = false;
+            } else {
+                showValid(startEl, "err-start");
+            }
 
-                // 4. End Time — must be at least 1 hour after start
-                const endTime = document.getElementById('book_end').value;
-                if (!endTime) {
-                    document.getElementById('err-end').textContent = 'Please select an end time.';
-                    setError('fg-end'); isValid = false;
-                } else if (startTime) {
-                    const [sh, sm] = startTime.split(':').map(Number);
-                    const [eh, em] = endTime.split(':').map(Number);
-                    const startMins = sh * 60 + sm;
-                    const endMins = eh * 60 + em;
-                    if (endMins - startMins < 60) {
-                        document.getElementById('err-end').textContent = 'End time must be at least 1 hour after start time.';
-                        setError('fg-end'); isValid = false;
-                    } else {
-                        setValid('fg-end');
-                    }
-                }
-
-                // 5. Number of Players — between 10 and 22
-                const players = parseInt(document.getElementById('book_players').value);
-                if (isNaN(players) || players < 10 || players > 22) {
-                    setError('fg-players'); isValid = false;
+            if (endEl.value === "") {
+                showError(endEl, "err-end", "Please select an end time.");
+                valid = false;
+            } else if (startEl.value !== "") {
+                const diff = toMinutes(endEl.value) - toMinutes(startEl.value);
+                if (diff < 60) {
+                    showError(endEl, "err-end", "End time must be at least 1 hour after start time.");
+                    valid = false;
                 } else {
-                    setValid('fg-players');
+                    showValid(endEl, "err-end");
                 }
+            }
 
-                // 6. Team Name
-                const team = document.getElementById('book_team').value.trim();
-                if (!team) { setError('fg-team'); isValid = false; } else { setValid('fg-team'); }
+            const count = parseInt(playersEl.value, 10);
+            if (isNaN(count) || count < 10 || count > 22) {
+                showError(playersEl, "err-players", "Number of players must be between 10 and 22.");
+                valid = false;
+            } else {
+                showValid(playersEl, "err-players");
+            }
 
-                // 7. Payment Method — at least one radio selected
-                const payment = document.querySelector('input[name="payment"]:checked');
-                if (!payment) { setError('fg-payment'); isValid = false; } else { setValid('fg-payment'); }
+            if (teamEl.value.trim() === "") {
+                showError(teamEl, "err-team", "Team name is required.");
+                valid = false;
+            } else {
+                showValid(teamEl, "err-team");
+            }
 
-                if (isValid) {
-                    successMsg.style.display = 'block';
-                    form.reset();
-                    ['fg-turf', 'fg-date', 'fg-start', 'fg-end', 'fg-players', 'fg-team', 'fg-payment'].forEach(resetField);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-            });
-        })();
+            const payment = document.querySelector('input[name="payment"]:checked');
+            if (!payment) {
+                showError(null, "err-payment", "Please select a payment method.");
+                valid = false;
+            } else {
+                showValid(null, "err-payment");
+            }
+
+            if (valid) {
+                successBox.style.display = "block";
+                bookingForm.reset();
+                [turfEl, dateInput, startEl, endEl, playersEl, teamEl].forEach(function (el) {
+                    el.style.borderColor = "";
+                });
+            } else {
+                successBox.style.display = "none";
+            }
+        });
     </script>
 </body>
 
