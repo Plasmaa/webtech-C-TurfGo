@@ -1,4 +1,4 @@
-
+/* =====================================================
    TurfGo Admin - Simple JavaScript Validation
    Each form calls one function using onsubmit.
    Function returns true  -> form is submitted
