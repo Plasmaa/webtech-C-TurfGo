@@ -8,98 +8,123 @@
 </head>
 
 <body>
-    <div class="auth-wrapper">
-        <div class="auth-box auth-box-wide">
-            <div class="auth-logo">⚽ TurfGo</div>
-            <div class="auth-sub">Create a Player Account</div>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="sidebar-logo">⚽ TurfGo</div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="login.html">Login</a>
+                <a href="register.html" class="active">Player Registration</a>
+                <a href="admin/dashboard.html">Admin Portal</a>
+                <a href="manager/dashboard.html">Manager Portal</a>
+                <a href="player/dashboard.html">Player Portal</a>
+            </nav>
+        </aside>
+        <div class="main">
+            <header class="topbar">
+                <div class="topbar-title">⚽ TurfGo - Online Turf Booking System</div>
+                <div class="topbar-user">
+                    <span class="role-badge">Public</span>
+                    <span>Guest</span>
+                    <div class="avatar">TG</div>
+                </div>
+            </header>
+            <main class="content">
+                <div class="page-header">
+                    <h1>Create a Player Account</h1>
+                </div>
 
-            <div class="form-section-title">Step 1 (Optional): Apply Promo / Referral Code or Register Team</div>
-            <div id="teamMsg" class="alert" hidden></div>
-            <form id="teamPromoForm" action="register.html" method="POST" novalidate>
-                <div class="form-group">
-                    <label for="team_name">Team / Squad Name</label>
-                    <input type="text" id="team_name" name="team_name" placeholder="e.g. Dhaka Strikers">
-                </div>
-                <div class="form-group">
-                    <label for="team_size">Squad Size</label>
-                    <select id="team_size" name="team_size">
-                        <option value="5-a-side">5-a-side (5-7 players)</option>
-                        <option value="7-a-side">7-a-side (7-10 players)</option>
-                        <option value="11-a-side">11-a-side (11+ players)</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="promo_code">Promo / Referral Code</label>
-                    <input type="text" id="promo_code" name="promo_code" placeholder="e.g. TURF10, NEWPLAYER, CAPTAIN20, or REF-1234">
-                </div>
-                <div class="form-group">
-                    <input type="submit" value="Apply Team / Promo Code" class="btn btn-block">
-                </div>
-            </form>
+                <div class="two-col-grid">
+                    <section class="card">
+                        <h3 class="card-title">Step 1: Player Account Details</h3>
+                        <div id="regMsg" class="alert" hidden></div>
+                        <form id="registrationForm" action="login.html" method="POST" novalidate>
+                            <input type="hidden" id="applied_team_name" name="applied_team_name" value="">
+                            <input type="hidden" id="applied_promo_code" name="applied_promo_code" value="">
+                            <div id="linkedNote" class="inline-note" hidden></div>
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" required placeholder="e.g. Zarif">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required placeholder="you@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="017XXXXXXXX">
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Present Address</label>
+                                <textarea id="address" name="address" rows="3" cols="42"
+                                    placeholder="House, Road, Area (e.g. Mirpur, Dhaka)"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Primary Sport of Interest</label>
+                                <label for="sport_football">
+                                    <input type="radio" id="sport_football" name="sport" value="football" checked> Football / Futsal
+                                </label>
+                                <label for="sport_cricket">
+                                    <input type="radio" id="sport_cricket" name="sport" value="cricket"> Cricket
+                                </label>
+                                <label for="sport_both">
+                                    <input type="radio" id="sport_both" name="sport" value="both"> Both
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Password <small>(Minimum 6 characters)</small></label>
+                                <input type="password" id="password" name="password" required minlength="6">
+                                <div class="field-hint" id="passwordStrength">Strength: -</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm_password">Confirm Password</label>
+                                <input type="password" id="confirm_password" name="confirm_password" required minlength="6">
+                            </div>
+                            <div class="form-group">
+                                <label for="terms">
+                                    <input type="checkbox" id="terms" name="terms" required> I agree to TurfGo rules, ground conduct
+                                    policies, and terms of service.
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <input type="submit" value="Complete Registration" class="btn btn-block">
+                            </div>
+                            <div class="form-group">
+                                <input type="reset" value="Reset Form" class="btn btn-block btn-outline">
+                            </div>
+                        </form>
+                        <div class="auth-footer">
+                            <p>Already have an account? <a href="login.html">Login here</a></p>
+                        </div>
+                    </section>
 
-            <hr class="form-divider">
-
-            <div class="form-section-title">Step 2: Player Account Details</div>
-            <div id="regMsg" class="alert" hidden></div>
-            <form id="registrationForm" action="login.html" method="POST" novalidate>
-                <input type="hidden" id="applied_team_name" name="applied_team_name" value="">
-                <input type="hidden" id="applied_promo_code" name="applied_promo_code" value="">
-                <div id="linkedNote" class="inline-note" hidden></div>
-                <div class="form-group">
-                    <label for="name">Full Name</label>
-                    <input type="text" id="name" name="name" required placeholder="e.g. Zarif">
+                    <section class="card">
+                        <h3 class="card-title">Step 2 (Optional): Apply Promo / Referral Code or Register Team</h3>
+                        <div id="teamMsg" class="alert" hidden></div>
+                        <form id="teamPromoForm" action="register.html" method="POST" novalidate>
+                            <div class="form-group">
+                                <label for="team_name">Team / Squad Name</label>
+                                <input type="text" id="team_name" name="team_name" placeholder="e.g. Dhaka Strikers">
+                            </div>
+                            <div class="form-group">
+                                <label for="team_size">Squad Size</label>
+                                <select id="team_size" name="team_size">
+                                    <option value="5-a-side">5-a-side (5-7 players)</option>
+                                    <option value="7-a-side">7-a-side (7-10 players)</option>
+                                    <option value="11-a-side">11-a-side (11+ players)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="promo_code">Promo / Referral Code</label>
+                                <input type="text" id="promo_code" name="promo_code" placeholder="e.g. TURF10, NEWPLAYER, CAPTAIN20, or REF-1234">
+                            </div>
+                            <div class="form-group">
+                                <input type="submit" value="Apply Team / Promo Code" class="btn btn-block">
+                            </div>
+                        </form>
+                    </section>
                 </div>
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email" required placeholder="you@example.com">
-                </div>
-                <div class="form-group">
-                    <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" name="phone" required placeholder="017XXXXXXXX">
-                </div>
-                <div class="form-group">
-                    <label for="address">Present Address</label>
-                    <textarea id="address" name="address" rows="3" cols="42"
-                        placeholder="House, Road, Area (e.g. Mirpur, Dhaka)"></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Primary Sport of Interest</label>
-                    <label for="sport_football">
-                        <input type="radio" id="sport_football" name="sport" value="football" checked> Football / Futsal
-                    </label>
-                    <label for="sport_cricket">
-                        <input type="radio" id="sport_cricket" name="sport" value="cricket"> Cricket
-                    </label>
-                    <label for="sport_both">
-                        <input type="radio" id="sport_both" name="sport" value="both"> Both
-                    </label>
-                </div>
-                <div class="form-group">
-                    <label for="password">Password <small>(Minimum 6 characters)</small></label>
-                    <input type="password" id="password" name="password" required minlength="6">
-                    <div class="field-hint" id="passwordStrength">Strength: -</div>
-                </div>
-                <div class="form-group">
-                    <label for="confirm_password">Confirm Password</label>
-                    <input type="password" id="confirm_password" name="confirm_password" required minlength="6">
-                </div>
-                <div class="form-group">
-                    <label for="terms">
-                        <input type="checkbox" id="terms" name="terms" required> I agree to TurfGo rules, ground conduct
-                        policies, and terms of service.
-                    </label>
-                </div>
-                <div class="form-group">
-                    <input type="submit" value="Complete Registration" class="btn btn-block">
-                </div>
-                <div class="form-group">
-                    <input type="reset" value="Reset Form" class="btn btn-block btn-outline">
-                </div>
-            </form>
-            <div class="auth-footer">
-                <p>Already have an account? <a href="login.html">Login here</a></p>
-                <p><a href="index.html">Home</a></p>
-            </div>
+            </main>
         </div>
     </div>
     <script src="js/public-forms.js"></script>
