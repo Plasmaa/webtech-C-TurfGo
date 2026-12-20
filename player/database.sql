@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS players (
     phone VARCHAR(11) NOT NULL, -- VARCHAR, 01 er 0 jeno na hare
     password VARCHAR(255) NOT NULL, -- hash lomba tai 255
     sport VARCHAR(20) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP -- kokhon save hoise
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP -- save er time ta auto bosbe, mone rakhte hobe
 );
 
 -- bookings table

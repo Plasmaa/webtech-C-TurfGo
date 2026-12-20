@@ -1,9 +1,9 @@
 <?php
-// booking edit
+// booking edit korar page
 include "db.php";
 
 // edit link theke id ashe
-$id = isset($_GET["id"]) ? (int) $_GET["id"] : 0;
+$id = isset($_GET["id"]) ? (int) $_GET["id"] : 0; // id ta number kore nei
 if (isset($_POST["id"])) {
     $id = (int) $_POST["id"];
 }
@@ -43,7 +43,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $team = trim($_POST["team"]);
     $payment = isset($_POST["payment"]) ? $_POST["payment"] : "";
 
-    // validation check
+    // validation check ekhane
     $turfs = array("Green Field", "Victory Turf", "Play Arena");
     if (!in_array($turf, $turfs)) {
         $errors[] = "Please select a turf ground.";

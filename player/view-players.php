@@ -1,6 +1,6 @@
 <?php
-// sob player list
-include "db.php";
+// player der list ekhane dekhai
+include "db.php"; // connection ani
 
 // password column ani nai, oita dekhabo na
 $sql = "SELECT id, name, email, phone, sport, created_at FROM players ORDER BY id DESC";

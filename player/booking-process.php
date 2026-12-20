@@ -1,5 +1,5 @@
 <?php
-include "db.php";
+include "db.php"; // db connection
 
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header("Location: booking-form.html");
@@ -17,7 +17,7 @@ $payment = isset($_POST["payment"]) ? $_POST["payment"] : "";
 
 $errors = array();
 
-// validation check
+// ekhane validation check kora hoise
 // 3ta turf er ekta hote hobe
 $turfs = array("Green Field", "Victory Turf", "Play Arena");
 if (!in_array($turf, $turfs)) {
@@ -37,7 +37,7 @@ if ($start == "") {
 if ($end == "") {
     $errors[] = "Please select an end time.";
 } else if ($start != "") {
-    // time ke minute e convert kore check
+    // time ta minute banaiya hisab kori
     $sParts = explode(":", $start);
     $eParts = explode(":", $end);
     $startMin = $sParts[0] * 60 + $sParts[1];
@@ -70,7 +70,7 @@ if (count($errors) == 0) {
     // ? er jaygay value gula bosai
     mysqli_stmt_bind_param($stmt, "ssssiss", $turf, $date, $start, $end, $players, $team, $payment);
 
-    if (mysqli_stmt_execute($stmt)) {
+    if (mysqli_stmt_execute($stmt)) { // save hoye jabe ekhane
         $success = true;
     } else {
         $errors[] = "Booking failed. Please try again.";

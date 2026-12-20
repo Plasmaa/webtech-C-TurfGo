@@ -6,7 +6,7 @@ if (isset($_POST["id"])) {
     $id = (int) $_POST["id"];
 }
 
-// booking info load
+// kon booking delete hobe oita age dekhai
 $sql = "SELECT * FROM bookings WHERE id = ?";
 $stmt = mysqli_prepare($conn, $sql);
 mysqli_stmt_bind_param($stmt, "i", $id);

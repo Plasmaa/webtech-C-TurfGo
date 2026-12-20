@@ -1,6 +1,6 @@
 <?php
 // registration form er data ekhane ashe
-include "db.php";
+include "db.php"; // connection ta ekhan theke ani
 
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header("Location: registration.html");
@@ -8,7 +8,7 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
 }
 
 // form er data $_POST diye nei
-$name = trim($_POST["name"]);
+$name = trim($_POST["name"]); // trim diye age-picher faka space bad
 $email = trim($_POST["email"]);
 $phone = trim($_POST["phone"]);
 $password = $_POST["password"];
@@ -59,7 +59,7 @@ if (count($errors) == 0) { // error na thaklei save hobe
     // bind_param e data bosai, tai injection hobe na
     mysqli_stmt_bind_param($stmt, "sssss", $name, $email, $phone, $hashed, $sport);
 
-    if (mysqli_stmt_execute($stmt)) {
+    if (mysqli_stmt_execute($stmt)) { // ekhon query ta run hobe
         $success = true;
     } else if (mysqli_errno($conn) == 1062) {
         // 1062 mane duplicate email
@@ -84,7 +84,7 @@ mysqli_close($conn);
     <main class="content" style="max-width: 600px; margin: 40px auto;">
         <?php if ($success) { ?>
             <div class="alert alert-success">
-                Registration successful! Welcome to TurfGo, <?php echo htmlspecialchars($name); ?>.
+                Registration successful! Welcome to TurfGo, <?php echo htmlspecialchars($name); // htmlspecialchars diye output safe rakhi ?>.
             </div>
             <p>
                 <a href="dashboard.html" class="btn">Go to Dashboard</a>
@@ -94,7 +94,7 @@ mysqli_close($conn);
             <div class="alert alert-error">
                 <b>Please fix these errors:</b>
                 <ul>
-                    <?php foreach ($errors as $error) { ?>
+                    <?php foreach ($errors as $error) { // vul gula ekta ekta kore dekhai ?>
                         <li><?php echo htmlspecialchars($error); ?></li>
                     <?php } ?>
                 </ul>

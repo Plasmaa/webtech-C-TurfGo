@@ -8,7 +8,7 @@ $dbname = "turfgo_db"; // amar database er nam
 // error check nije korbo tai exception off
 mysqli_report(MYSQLI_REPORT_OFF);
 
-// host, user, pass, dbname diye connect kori
+// ei 4ta diyei connect hobe
 $conn = mysqli_connect($host, $user, $pass, $dbname);
 
 if (!$conn) {

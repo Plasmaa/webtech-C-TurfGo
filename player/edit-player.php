@@ -1,8 +1,8 @@
 <?php
-include "db.php";
+include "db.php"; // connection
 
 // edit link theke id ashe
-$id = isset($_GET["id"]) ? (int) $_GET["id"] : 0;
+$id = isset($_GET["id"]) ? (int) $_GET["id"] : 0; // (int) diye number banai, ulta-palta data jeno na ashe
 if (isset($_POST["id"])) {
     $id = (int) $_POST["id"];
 }
@@ -35,7 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $phone = trim($_POST["phone"]);
     $sport = $_POST["sport"];
 
-    // validation (registration er motoi)
+    // validation gula registration er motoi rakhsi
     if ($name == "" || !preg_match("/^[A-Za-z\s]+$/", $name)) {
         $errors[] = "Name must contain only letters and spaces.";
     }
