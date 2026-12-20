@@ -1,10 +1,13 @@
+<?php
+session_start(); // session e success/error message thake
+?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <title>Turf Review & Feedback - TurfGo</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../../css/style.css">
 </head>
 
 <body class="theme-player">
@@ -12,16 +15,18 @@
         <aside class="sidebar">
             <div class="sidebar-logo">⚽ TurfGo</div>
             <nav>
-                <a href="dashboard.html">Dashboard</a>
-                <a href="book-turf.html">Book Turf</a>
-                <a href="my-bookings.html">My Bookings</a>
-                <a href="registration.html">Registration</a>
-                <a href="booking-form.html">Slot Booking</a>
-                <a href="find-opponent.html">Find Opponent</a>
-                <a href="review-feedback.html" class="active">Review & Feedback</a>
-                <a href="profile.html">Profile</a>
-                <a href="../index.html">Main Index</a>
-                <a href="../logout.html">Logout</a>
+                <a href="../controllers/DashboardIndexController.php">Dashboard</a>
+                <a href="../controllers/BookTurfIndexController.php">Book Turf</a>
+                <a href="../controllers/MyBookingsIndexController.php">My Bookings</a>
+                <a href="../controllers/RegistrationIndexController.php">Registration</a>
+                <a href="../controllers/BookingIndexController.php">Slot Booking</a>
+                <a href="../controllers/PlayerListIndexController.php">View Players</a>
+                <a href="../controllers/BookingListIndexController.php">View Bookings</a>
+                <a href="../controllers/FindOpponentIndexController.php">Find Opponent</a>
+                <a href="../controllers/ReviewIndexController.php" class="active">Review & Feedback</a>
+                <a href="../controllers/ProfileIndexController.php">Profile</a>
+                <a href="../../index.html">Main Index</a>
+                <a href="../../logout.html">Logout</a>
             </nav>
         </aside>
 
@@ -139,7 +144,7 @@
                     </table>
                 </section>
 
-                <footer class="empty-state">&copy; 2026 TurfGo - Player Portal.</footer>
+                <footer class="empty-state">&copy; 2026 TurfGo - Player Portal | Player part by JISAN AL BANNA</footer>
             </main>
         </div>
     </div>

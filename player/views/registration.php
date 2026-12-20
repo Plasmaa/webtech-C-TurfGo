@@ -1,10 +1,13 @@
+<?php
+session_start(); // session e success/error message thake
+?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <title>Player Registration - TurfGo</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../../css/style.css">
 </head>
 
 <body class="theme-player">
@@ -12,16 +15,18 @@
         <aside class="sidebar">
             <div class="sidebar-logo">⚽ TurfGo</div>
             <nav>
-                <a href="dashboard.html">Dashboard</a>
-                <a href="book-turf.html">Book Turf</a>
-                <a href="my-bookings.html">My Bookings</a>
-                <a href="registration.html" class="active">Registration</a>
-                <a href="booking-form.html">Slot Booking</a>
-                <a href="find-opponent.html">Find Opponent</a>
-                <a href="review-feedback.html">Review & Feedback</a>
-                <a href="profile.html">Profile</a>
-                <a href="../index.html">Main Index</a>
-                <a href="../logout.html">Logout</a>
+                <a href="../controllers/DashboardIndexController.php">Dashboard</a>
+                <a href="../controllers/BookTurfIndexController.php">Book Turf</a>
+                <a href="../controllers/MyBookingsIndexController.php">My Bookings</a>
+                <a href="../controllers/RegistrationIndexController.php" class="active">Registration</a>
+                <a href="../controllers/BookingIndexController.php">Slot Booking</a>
+                <a href="../controllers/PlayerListIndexController.php">View Players</a>
+                <a href="../controllers/BookingListIndexController.php">View Bookings</a>
+                <a href="../controllers/FindOpponentIndexController.php">Find Opponent</a>
+                <a href="../controllers/ReviewIndexController.php">Review & Feedback</a>
+                <a href="../controllers/ProfileIndexController.php">Profile</a>
+                <a href="../../index.html">Main Index</a>
+                <a href="../../logout.html">Logout</a>
             </nav>
         </aside>
 
@@ -36,17 +41,28 @@
             </header>
 
             <main class="content">
+        <?php if (isset($_SESSION['success']) && $_SESSION['success'] != "") { ?>
+            <div class="alert alert-success"><?php echo htmlspecialchars($_SESSION['success']); $_SESSION['success'] = ""; ?></div>
+        <?php } ?>
+        <?php if (isset($_SESSION['errors']) && count($_SESSION['errors']) > 0) { ?>
+            <div class="alert alert-error"><b>Please fix these errors:</b>
+                <ul><?php foreach ($_SESSION['errors'] as $error) { // vul gula session theke dekhai ?>
+                    <li><?php echo htmlspecialchars($error); ?></li><?php } ?></ul>
+            </div>
+        <?php $_SESSION['errors'] = array(); } ?>
+
                 <div class="page-header">
                     <h1>Create Your Player Account</h1>
                 </div>
 
                 <div id="successBox" class="alert alert-success" style="display: none;">
-                    Registration successful! Welcome to TurfGo. <a href="dashboard.html" style="text-decoration: underline;">Go to Dashboard</a>
+                    Registration successful! Welcome to TurfGo. <a href="../controllers/DashboardIndexController.php" style="text-decoration: underline;">Go to Dashboard</a>
                 </div>
 
                 <section class="card">
                     <h3 class="card-title">Player Registration Form</h3>
-                    <form id="registrationForm" novalidate>
+                    <!-- form er data registrationController.php te jabe, POST diye -->
+                    <form id="registrationForm" action="../controllers/RegistrationController.php" method="POST" novalidate>
                         <div class="form-group">
                             <label for="reg_name">Full Name <span style="color: #dc2626;">*</span></label>
                             <input type="text" id="reg_name" name="name" placeholder="e.g. JISAN AL BANNA">
@@ -93,10 +109,10 @@
                 </section>
 
                 <section class="card">
-                    <p>Already have an account? <a href="../login.html" style="color: var(--primary); font-weight: 600;">Login here &raquo;</a></p>
+                    <p>Already have an account? <a href="../../login.html" style="color: var(--primary); font-weight: 600;">Login here &raquo;</a></p>
                 </section>
 
-                <footer class="empty-state">&copy; 2026 TurfGo - Player Portal.</footer>
+                <footer class="empty-state">&copy; 2026 TurfGo - Player Portal | Player part by JISAN AL BANNA</footer>
             </main>
         </div>
     </div>
@@ -118,8 +134,8 @@
             errEl.style.display = "none";
         }
 
+        // submit er age js diye check kori
         form.addEventListener("submit", function (e) {
-            e.preventDefault();
             let valid = true;
 
             const nameEl = document.getElementById("reg_name");
@@ -175,13 +191,9 @@
                 showValid(sportEl, "err-sport");
             }
 
-            if (valid) {
-                successBox.style.display = "block";
-                form.reset();
-                [nameEl, emailEl, phoneEl, passEl, confirmEl, sportEl].forEach(function (el) {
-                    el.style.borderColor = "";
-                });
-            } else {
+            if (!valid) {
+                // vul thakle submit hobe na, thik thakle php te jabe
+                e.preventDefault();
                 successBox.style.display = "none";
             }
         });

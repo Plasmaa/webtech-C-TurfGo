@@ -1,10 +1,13 @@
+<?php
+session_start(); // session e success/error message thake
+?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <title>Book a Turf - TurfGo Player</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../../css/style.css">
 </head>
 
 <body class="theme-player">
@@ -12,16 +15,18 @@
         <aside class="sidebar">
             <div class="sidebar-logo">⚽ TurfGo</div>
             <nav>
-                <a href="dashboard.html">Dashboard</a>
-                <a href="book-turf.html" class="active">Book Turf</a>
-                <a href="my-bookings.html">My Bookings</a>
-                <a href="registration.html">Registration</a>
-                <a href="booking-form.html">Slot Booking</a>
-                <a href="find-opponent.html">Find Opponent</a>
-                <a href="review-feedback.html">Review & Feedback</a>
-                <a href="profile.html">Profile</a>
-                <a href="../index.html">Main Index</a>
-                <a href="../logout.html">Logout</a>
+                <a href="../controllers/DashboardIndexController.php">Dashboard</a>
+                <a href="../controllers/BookTurfIndexController.php" class="active">Book Turf</a>
+                <a href="../controllers/MyBookingsIndexController.php">My Bookings</a>
+                <a href="../controllers/RegistrationIndexController.php">Registration</a>
+                <a href="../controllers/BookingIndexController.php">Slot Booking</a>
+                <a href="../controllers/PlayerListIndexController.php">View Players</a>
+                <a href="../controllers/BookingListIndexController.php">View Bookings</a>
+                <a href="../controllers/FindOpponentIndexController.php">Find Opponent</a>
+                <a href="../controllers/ReviewIndexController.php">Review & Feedback</a>
+                <a href="../controllers/ProfileIndexController.php">Profile</a>
+                <a href="../../index.html">Main Index</a>
+                <a href="../../logout.html">Logout</a>
             </nav>
         </aside>
         <div class="main">
@@ -37,9 +42,9 @@
                 <div class="page-header">
                     <h1>Select Ground &amp; Reserve Time Slot</h1>
                 </div>
-                <form action="book-turf.html" method="GET" class="filter-bar">
+                <form action="../controllers/BookTurfIndexController.php" method="GET" class="filter-bar">
                     <label for="book_date"><strong>Date of Play:</strong></label>
-                    <input type="date" id="book_date" name="date" value="2026-10-26">
+                    <input type="date" id="book_date" name="date">
                     <input type="submit" value="Check Ground Availability" class="btn">
                 </form>
                 <div class="turf-grid">
@@ -51,21 +56,20 @@
                         <div class="slot-grid">
                             <div class="slot slot-available">
                                 <div class="time">4:00 PM - 5:00 PM</div>
-                                <form action="my-bookings.html" method="POST">
-                                    <input type="hidden" name="turf_id" value="1">
-                                    <input type="hidden" name="turf_name" value="Green Field">
-                                    <input type="hidden" name="slot" value="16:00">
-                                    <input type="hidden" name="price" value="1200">
+                                <!-- slot er turf ar time GET e pathai -->
+                                <form action="../controllers/BookingIndexController.php" method="GET" class="slot-form">
+                                    <input type="hidden" name="turf" value="Green Field">
+                                    <input type="hidden" name="start_time" value="16:00">
+                                    <input type="hidden" name="end_time" value="17:00">
                                     <input type="submit" value="Book This Slot" class="btn btn-sm">
                                 </form>
                             </div>
                             <div class="slot slot-available">
                                 <div class="time">5:00 PM - 6:00 PM</div>
-                                <form action="my-bookings.html" method="POST">
-                                    <input type="hidden" name="turf_id" value="1">
-                                    <input type="hidden" name="turf_name" value="Green Field">
-                                    <input type="hidden" name="slot" value="17:00">
-                                    <input type="hidden" name="price" value="1200">
+                                <form action="../controllers/BookingIndexController.php" method="GET" class="slot-form">
+                                    <input type="hidden" name="turf" value="Green Field">
+                                    <input type="hidden" name="start_time" value="17:00">
+                                    <input type="hidden" name="end_time" value="18:00">
                                     <input type="submit" value="Book This Slot" class="btn btn-sm">
                                 </form>
                             </div>
@@ -75,21 +79,19 @@
                             </div>
                             <div class="slot slot-available">
                                 <div class="time">7:00 PM - 8:00 PM</div>
-                                <form action="my-bookings.html" method="POST">
-                                    <input type="hidden" name="turf_id" value="1">
-                                    <input type="hidden" name="turf_name" value="Green Field">
-                                    <input type="hidden" name="slot" value="19:00">
-                                    <input type="hidden" name="price" value="1200">
+                                <form action="../controllers/BookingIndexController.php" method="GET" class="slot-form">
+                                    <input type="hidden" name="turf" value="Green Field">
+                                    <input type="hidden" name="start_time" value="19:00">
+                                    <input type="hidden" name="end_time" value="20:00">
                                     <input type="submit" value="Book This Slot" class="btn btn-sm">
                                 </form>
                             </div>
                             <div class="slot slot-available">
                                 <div class="time">8:00 PM - 9:00 PM</div>
-                                <form action="my-bookings.html" method="POST">
-                                    <input type="hidden" name="turf_id" value="1">
-                                    <input type="hidden" name="turf_name" value="Green Field">
-                                    <input type="hidden" name="slot" value="20:00">
-                                    <input type="hidden" name="price" value="1200">
+                                <form action="../controllers/BookingIndexController.php" method="GET" class="slot-form">
+                                    <input type="hidden" name="turf" value="Green Field">
+                                    <input type="hidden" name="start_time" value="20:00">
+                                    <input type="hidden" name="end_time" value="21:00">
                                     <input type="submit" value="Book This Slot" class="btn btn-sm">
                                 </form>
                             </div>
@@ -103,21 +105,19 @@
                         <div class="slot-grid">
                             <div class="slot slot-available">
                                 <div class="time">5:00 PM - 6:00 PM</div>
-                                <form action="my-bookings.html" method="POST">
-                                    <input type="hidden" name="turf_id" value="2">
-                                    <input type="hidden" name="turf_name" value="Victory Turf">
-                                    <input type="hidden" name="slot" value="17:00">
-                                    <input type="hidden" name="price" value="1000">
+                                <form action="../controllers/BookingIndexController.php" method="GET" class="slot-form">
+                                    <input type="hidden" name="turf" value="Victory Turf">
+                                    <input type="hidden" name="start_time" value="17:00">
+                                    <input type="hidden" name="end_time" value="18:00">
                                     <input type="submit" value="Book This Slot" class="btn btn-sm">
                                 </form>
                             </div>
                             <div class="slot slot-available">
                                 <div class="time">6:00 PM - 7:00 PM</div>
-                                <form action="my-bookings.html" method="POST">
-                                    <input type="hidden" name="turf_id" value="2">
-                                    <input type="hidden" name="turf_name" value="Victory Turf">
-                                    <input type="hidden" name="slot" value="18:00">
-                                    <input type="hidden" name="price" value="1000">
+                                <form action="../controllers/BookingIndexController.php" method="GET" class="slot-form">
+                                    <input type="hidden" name="turf" value="Victory Turf">
+                                    <input type="hidden" name="start_time" value="18:00">
+                                    <input type="hidden" name="end_time" value="19:00">
                                     <input type="submit" value="Book This Slot" class="btn btn-sm">
                                 </form>
                             </div>
@@ -127,11 +127,10 @@
                             </div>
                             <div class="slot slot-available">
                                 <div class="time">8:00 PM - 9:00 PM</div>
-                                <form action="my-bookings.html" method="POST">
-                                    <input type="hidden" name="turf_id" value="2">
-                                    <input type="hidden" name="turf_name" value="Victory Turf">
-                                    <input type="hidden" name="slot" value="20:00">
-                                    <input type="hidden" name="price" value="1000">
+                                <form action="../controllers/BookingIndexController.php" method="GET" class="slot-form">
+                                    <input type="hidden" name="turf" value="Victory Turf">
+                                    <input type="hidden" name="start_time" value="20:00">
+                                    <input type="hidden" name="end_time" value="21:00">
                                     <input type="submit" value="Book This Slot" class="btn btn-sm">
                                 </form>
                             </div>
@@ -145,21 +144,19 @@
                         <div class="slot-grid">
                             <div class="slot slot-available">
                                 <div class="time">6:00 PM - 7:00 PM</div>
-                                <form action="my-bookings.html" method="POST">
-                                    <input type="hidden" name="turf_id" value="3">
-                                    <input type="hidden" name="turf_name" value="Play Arena">
-                                    <input type="hidden" name="slot" value="18:00">
-                                    <input type="hidden" name="price" value="1500">
+                                <form action="../controllers/BookingIndexController.php" method="GET" class="slot-form">
+                                    <input type="hidden" name="turf" value="Play Arena">
+                                    <input type="hidden" name="start_time" value="18:00">
+                                    <input type="hidden" name="end_time" value="19:00">
                                     <input type="submit" value="Book This Slot" class="btn btn-sm">
                                 </form>
                             </div>
                             <div class="slot slot-available">
                                 <div class="time">7:00 PM - 8:00 PM</div>
-                                <form action="my-bookings.html" method="POST">
-                                    <input type="hidden" name="turf_id" value="3">
-                                    <input type="hidden" name="turf_name" value="Play Arena">
-                                    <input type="hidden" name="slot" value="19:00">
-                                    <input type="hidden" name="price" value="1500">
+                                <form action="../controllers/BookingIndexController.php" method="GET" class="slot-form">
+                                    <input type="hidden" name="turf" value="Play Arena">
+                                    <input type="hidden" name="start_time" value="19:00">
+                                    <input type="hidden" name="end_time" value="20:00">
                                     <input type="submit" value="Book This Slot" class="btn btn-sm">
                                 </form>
                             </div>
@@ -170,10 +167,29 @@
                         </div>
                     </div>
                 </div>
-                <footer class="empty-state">&copy; 2026 TurfGo - Player Portal (Basic HTML Version).</footer>
+                <footer class="empty-state">&copy; 2026 TurfGo - Player Portal | Player part by JISAN AL BANNA</footer>
             </main>
         </div>
     </div>
+
+    <script>
+        // date picker e ajker date bosai
+        const dateBox = document.getElementById("book_date");
+        const today = new Date().toISOString().split("T")[0];
+        dateBox.min = today;
+        dateBox.value = new URLSearchParams(window.location.search).get("date") || today;
+
+        // slot er sathe date tao pathai
+        document.querySelectorAll(".slot-form").forEach(function (form) {
+            form.addEventListener("submit", function () {
+                const hidden = document.createElement("input");
+                hidden.type = "hidden";
+                hidden.name = "date";
+                hidden.value = dateBox.value;
+                form.appendChild(hidden);
+            });
+        });
+    </script>
 </body>
 
 </html>

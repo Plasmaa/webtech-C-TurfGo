@@ -1,10 +1,13 @@
+<?php
+session_start(); // session e success/error message thake
+?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <title>Turf Slot Booking - TurfGo</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../../css/style.css">
 </head>
 
 <body class="theme-player">
@@ -12,16 +15,18 @@
         <aside class="sidebar">
             <div class="sidebar-logo">⚽ TurfGo</div>
             <nav>
-                <a href="dashboard.html">Dashboard</a>
-                <a href="book-turf.html">Book Turf</a>
-                <a href="my-bookings.html">My Bookings</a>
-                <a href="registration.html">Registration</a>
-                <a href="booking-form.html" class="active">Slot Booking</a>
-                <a href="find-opponent.html">Find Opponent</a>
-                <a href="review-feedback.html">Review & Feedback</a>
-                <a href="profile.html">Profile</a>
-                <a href="../index.html">Main Index</a>
-                <a href="../logout.html">Logout</a>
+                <a href="../controllers/DashboardIndexController.php">Dashboard</a>
+                <a href="../controllers/BookTurfIndexController.php">Book Turf</a>
+                <a href="../controllers/MyBookingsIndexController.php">My Bookings</a>
+                <a href="../controllers/RegistrationIndexController.php">Registration</a>
+                <a href="../controllers/BookingIndexController.php" class="active">Slot Booking</a>
+                <a href="../controllers/PlayerListIndexController.php">View Players</a>
+                <a href="../controllers/BookingListIndexController.php">View Bookings</a>
+                <a href="../controllers/FindOpponentIndexController.php">Find Opponent</a>
+                <a href="../controllers/ReviewIndexController.php">Review & Feedback</a>
+                <a href="../controllers/ProfileIndexController.php">Profile</a>
+                <a href="../../index.html">Main Index</a>
+                <a href="../../logout.html">Logout</a>
             </nav>
         </aside>
 
@@ -36,17 +41,28 @@
             </header>
 
             <main class="content">
+        <?php if (isset($_SESSION['success']) && $_SESSION['success'] != "") { ?>
+            <div class="alert alert-success"><?php echo htmlspecialchars($_SESSION['success']); $_SESSION['success'] = ""; ?></div>
+        <?php } ?>
+        <?php if (isset($_SESSION['errors']) && count($_SESSION['errors']) > 0) { ?>
+            <div class="alert alert-error"><b>Please fix these errors:</b>
+                <ul><?php foreach ($_SESSION['errors'] as $error) { // vul gula session theke dekhai ?>
+                    <li><?php echo htmlspecialchars($error); ?></li><?php } ?></ul>
+            </div>
+        <?php $_SESSION['errors'] = array(); } ?>
+
                 <div class="page-header">
                     <h1>Book Your Turf Slot</h1>
                 </div>
 
                 <div id="successBox" class="alert alert-success" style="display: none;">
-                    Booking submitted successfully! <a href="my-bookings.html" style="text-decoration: underline;">View My Bookings</a>
+                    Booking submitted successfully! <a href="../controllers/BookingListIndexController.php" style="text-decoration: underline;">View My Bookings</a>
                 </div>
 
                 <section class="card">
                     <h3 class="card-title">Turf Slot Booking Form</h3>
-                    <form id="bookingForm" novalidate>
+                    <!-- submit dile bookingController.php te jabe -->
+                    <form id="bookingForm" action="../controllers/BookingController.php" method="POST" novalidate>
                         <div class="form-group">
                             <label for="book_turf">Turf Name <span style="color: #dc2626;">*</span></label>
                             <select id="book_turf" name="turf">
@@ -108,7 +124,7 @@
                     </form>
                 </section>
 
-                <footer class="empty-state">&copy; 2026 TurfGo - Player Portal.</footer>
+                <footer class="empty-state">&copy; 2026 TurfGo - Player Portal | Player part by JISAN AL BANNA</footer>
             </main>
         </div>
     </div>
@@ -118,8 +134,16 @@
         const successBox = document.getElementById("successBox");
         const dateInput = document.getElementById("book_date");
 
-        // prevent past dates in date picker
+        // past date select kora jabe na
         dateInput.min = new Date().toISOString().split("T")[0];
+
+        // book-turf theke ashle value gula URL theke bosbe
+        // slot er data session theke ashe, IndexController rekhe dise
+        const params = new URLSearchParams(<?php echo json_encode(isset($_SESSION['slot']) ? http_build_query($_SESSION['slot']) : ""); ?>);
+        if (params.get("turf")) document.getElementById("book_turf").value = params.get("turf");
+        if (params.get("date")) dateInput.value = params.get("date");
+        if (params.get("start_time")) document.getElementById("book_start").value = params.get("start_time");
+        if (params.get("end_time")) document.getElementById("book_end").value = params.get("end_time");
 
         function showError(inputEl, errId, message) {
             const errEl = document.getElementById(errId);
@@ -139,8 +163,8 @@
             return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
         }
 
+        // submit er age js validation
         bookingForm.addEventListener("submit", function (e) {
-            e.preventDefault();
             let valid = true;
 
             const turfEl = document.getElementById("book_turf");
@@ -214,15 +238,11 @@
                 showValid(null, "err-payment");
             }
 
-            if (valid) {
-                successBox.style.display = "block";
-                bookingForm.reset();
-                [turfEl, dateInput, startEl, endEl, playersEl, teamEl].forEach(function (el) {
-                    el.style.borderColor = "";
-                });
-            } else {
+            if (!valid) {
+                e.preventDefault();
                 successBox.style.display = "none";
             }
+            // sob thik thakle php te submit hobe
         });
     </script>
 </body>
