@@ -4,51 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <title>Logout - TurfGo</title>
-    <link rel="stylesheet" href="css/style.css">
+    <meta http-equiv="refresh" content="0; url=controllers/LogoutController.php">
 </head>
 
 <body>
-    <div class="auth-wrapper">
-        <div class="auth-box">
-            <div class="auth-logo">⚽ TurfGo</div>
-            <div class="auth-sub">Book your turf, hassle free.</div>
-            <div class="alert alert-success">
-                <strong>Logged Out Successfully</strong>
-                <p>You have been safely logged out of your TurfGo session.</p>
-            </div>
-            <div id="feedbackMsg" class="alert" hidden></div>
-            <form id="feedbackForm" action="index.html" method="POST" novalidate>
-                <div class="form-group">
-                    <label>How was your TurfGo session?</label>
-                    <label for="rating_excellent">
-                        <input type="radio" id="rating_excellent" name="rating" value="excellent" checked> Excellent
-                    </label>
-                    <label for="rating_good">
-                        <input type="radio" id="rating_good" name="rating" value="good"> Good
-                    </label>
-                    <label for="rating_improve">
-                        <input type="radio" id="rating_improve" name="rating" value="needs_improvement"> Needs
-                        Improvement
-                    </label>
-                </div>
-                <div class="form-group">
-                    <label for="feedback">Feedback or Suggestions</label>
-                    <textarea id="feedback" name="feedback" rows="3" cols="36"
-                        placeholder="Share your booking or turf experience (optional)..."></textarea>
-                    <div class="field-hint" id="feedbackCount">0 / 300 characters</div>
-                </div>
-                <div class="form-group">
-                    <input type="submit" value="Submit Feedback" class="btn btn-block">
-                </div>
-            </form>
-            <div class="auth-footer">
-                <p><a href="login.html">Click here to Login again</a></p>
-                <p><a href="index.html">Return to Homepage</a></p>
-                <p><a href="register.html">Register</a></p>
-            </div>
-        </div>
-    </div>
-    <script src="js/public-forms.js"></script>
+    <p><a href="controllers/LogoutController.php">Open TurfGo Logout</a></p>
+    <footer>&copy; 2026 TurfGo | Developed by Shaikh Zarif Shahriar</footer>
 </body>
 
 </html>
