@@ -2,12 +2,13 @@
 // booking edit
 include "db.php";
 
+// edit link theke id ashe
 $id = isset($_GET["id"]) ? (int) $_GET["id"] : 0;
 if (isset($_POST["id"])) {
     $id = (int) $_POST["id"];
 }
 
-// old booking data
+// old booking data, WHERE id diye ekta row
 $sql = "SELECT * FROM bookings WHERE id = ?";
 $stmt = mysqli_prepare($conn, $sql);
 mysqli_stmt_bind_param($stmt, "i", $id);
@@ -87,7 +88,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if (count($errors) == 0) {
         $players = (int) $players;
-        // update query
+        // update query, WHERE id diye sudhu ei booking tai
         $sql = "UPDATE bookings SET turf = ?, booking_date = ?, start_time = ?, end_time = ?, players = ?, team = ?, payment = ? WHERE id = ?";
         $stmt = mysqli_prepare($conn, $sql);
         mysqli_stmt_bind_param($stmt, "ssssissi", $turf, $date, $start, $end, $players, $team, $payment, $id);
@@ -132,6 +133,7 @@ mysqli_close($conn);
 
             <section class="card">
                 <form action="edit-booking.php" method="POST">
+                    <!-- id ta lukiye pathai -->
                     <input type="hidden" name="id" value="<?php echo $id; ?>">
 
                     <div class="form-group">

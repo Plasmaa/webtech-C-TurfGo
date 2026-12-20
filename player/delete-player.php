@@ -23,6 +23,7 @@ if (!$player) {
     $notFound = true;
 } else if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // delete button chaple ekhane delete hobe
+    // WHERE id, sudhu ei player tai
     $sql = "DELETE FROM players WHERE id = ?";
     $stmt = mysqli_prepare($conn, $sql);
     mysqli_stmt_bind_param($stmt, "i", $id);
@@ -59,6 +60,7 @@ mysqli_close($conn);
                     <b><?php echo htmlspecialchars($player["name"]); ?></b><br>
                     <?php echo htmlspecialchars($player["email"]); ?>
                 </p>
+                <!-- age confirm, vul kore delete jeno na hoy -->
                 <form action="delete-player.php" method="POST">
                     <input type="hidden" name="id" value="<?php echo $id; ?>">
                     <button type="submit" class="btn btn-danger">Yes, Delete</button>

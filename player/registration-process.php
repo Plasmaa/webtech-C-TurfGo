@@ -7,6 +7,7 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
     exit();
 }
 
+// form er data $_POST diye nei
 $name = trim($_POST["name"]);
 $email = trim($_POST["email"]);
 $phone = trim($_POST["phone"]);
@@ -14,41 +15,48 @@ $password = $_POST["password"];
 $confirm = $_POST["confirm_password"];
 $sport = $_POST["sport"];
 
-$errors = array();
+$errors = array(); // vul gula ekhane joma hobe
 
-// php validation
+// php validation, js off thakleo check hobe
+// name e sudhu letter ar space
 if ($name == "" || !preg_match("/^[A-Za-z\s]+$/", $name)) {
     $errors[] = "Name must contain only letters and spaces.";
 }
 
+// email format thik ache kina
 if (!preg_match("/^[^\s@]+@[^\s@]+\.[^\s@]+$/", $email)) {
     $errors[] = "Please enter a valid email address (name@domain.com).";
 }
 
+// 01 diye suru, mot 11 digit
 if (!preg_match("/^01[3-9]\d{8}$/", $phone)) {
     $errors[] = "Phone must be 11 digits starting with 01.";
 }
 
+// kompokkhe 8, boro hater 1ta, number 1ta
 if (!preg_match("/^(?=.*[A-Z])(?=.*\d).{8,}$/", $password)) {
     $errors[] = "Password must be at least 8 characters with 1 uppercase letter and 1 number.";
 }
 
+// duita password mile kina
 if ($confirm == "" || $confirm != $password) {
     $errors[] = "Passwords do not match.";
 }
 
 $sports = array("Football", "Cricket", "Badminton");
-if (!in_array($sport, $sports)) {
+if (!in_array($sport, $sports)) { // list er baire sport hobe na
     $errors[] = "Please select your preferred sport.";
 }
 
 $success = false;
-if (count($errors) == 0) {
-    // password hash kore save korbo
+if (count($errors) == 0) { // error na thaklei save hobe
+    // plain password save kori na, hash kore rakhi
     $hashed = password_hash($password, PASSWORD_DEFAULT);
 
+    // ? diye jayga rakhi, pore value bosbe
     $sql = "INSERT INTO players (name, email, phone, password, sport) VALUES (?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($conn, $sql);
+    // bind_param e data bosai, tai injection hobe na
     mysqli_stmt_bind_param($stmt, "sssss", $name, $email, $phone, $hashed, $sport);
 
     if (mysqli_stmt_execute($stmt)) {

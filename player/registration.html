@@ -120,6 +120,7 @@
             errEl.style.display = "none";
         }
 
+        // submit er age js diye check kori
         form.addEventListener("submit", function (e) {
             let valid = true;
 
@@ -177,7 +178,7 @@
             }
 
             if (!valid) {
-                // vul thakle submit hobe na
+                // vul thakle submit hobe na, thik thakle php te jabe
                 e.preventDefault();
                 successBox.style.display = "none";
             }

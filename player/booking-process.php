@@ -6,6 +6,7 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
     exit();
 }
 
+// booking form er data $_POST e ashe
 $turf = $_POST["turf"];
 $date = $_POST["date"];
 $start = $_POST["start_time"];
@@ -17,6 +18,7 @@ $payment = isset($_POST["payment"]) ? $_POST["payment"] : "";
 $errors = array();
 
 // validation check
+// 3ta turf er ekta hote hobe
 $turfs = array("Green Field", "Victory Turf", "Play Arena");
 if (!in_array($turf, $turfs)) {
     $errors[] = "Please select a turf ground.";
@@ -24,7 +26,7 @@ if (!in_array($turf, $turfs)) {
 
 if ($date == "") {
     $errors[] = "Please select a booking date.";
-} else if ($date < date("Y-m-d")) {
+} else if ($date < date("Y-m-d")) { // past date e booking hobe na
     $errors[] = "Booking date cannot be in the past.";
 }
 
@@ -40,11 +42,12 @@ if ($end == "") {
     $eParts = explode(":", $end);
     $startMin = $sParts[0] * 60 + $sParts[1];
     $endMin = $eParts[0] * 60 + $eParts[1];
-    if ($endMin - $startMin < 60) {
+    if ($endMin - $startMin < 60) { // end time start er 1 hour pore
         $errors[] = "End time must be at least 1 hour after start time.";
     }
 }
 
+// player 10 theke 22 jon
 if (!is_numeric($players) || $players < 10 || $players > 22) {
     $errors[] = "Number of players must be between 10 and 22.";
 }
@@ -54,15 +57,17 @@ if ($team == "") {
 }
 
 $payments = array("bKash", "Nagad", "Cash");
-if (!in_array($payment, $payments)) {
+if (!in_array($payment, $payments)) { // payment method select korte hobe
     $errors[] = "Please select a payment method.";
 }
 
 $success = false;
 if (count($errors) == 0) {
     $players = (int) $players;
+    // bookings table e notun row jabe
     $sql = "INSERT INTO bookings (turf, booking_date, start_time, end_time, players, team, payment) VALUES (?, ?, ?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($conn, $sql);
+    // ? er jaygay value gula bosai
     mysqli_stmt_bind_param($stmt, "ssssiss", $turf, $date, $start, $end, $players, $team, $payment);
 
     if (mysqli_stmt_execute($stmt)) {

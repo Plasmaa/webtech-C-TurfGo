@@ -1,18 +1,18 @@
 -- Player part by JISAN AL BANNA
 -- phpMyAdmin e import korte hobe
 
-CREATE DATABASE IF NOT EXISTS turfgo_db;
+CREATE DATABASE IF NOT EXISTS turfgo_db; -- na thakle database banabe
 USE turfgo_db;
 
 -- players table
 CREATE TABLE IF NOT EXISTS players (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY, -- nije nije barbe
     name VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE,
-    phone VARCHAR(11) NOT NULL,
-    password VARCHAR(255) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE, -- ek email duibar hobe na
+    phone VARCHAR(11) NOT NULL, -- VARCHAR, 01 er 0 jeno na hare
+    password VARCHAR(255) NOT NULL, -- hash lomba tai 255
     sport VARCHAR(20) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP -- kokhon save hoise
 );
 
 -- bookings table

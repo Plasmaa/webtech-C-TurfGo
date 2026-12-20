@@ -1,6 +1,7 @@
 <?php
 include "db.php";
 
+// bookings table er sob row ani
 $sql = "SELECT * FROM bookings ORDER BY id DESC";
 $result = mysqli_query($conn, $sql);
 ?>
@@ -41,7 +42,7 @@ $result = mysqli_query($conn, $sql);
                         </tr>
                     </thead>
                     <tbody>
-                        <?php while ($row = mysqli_fetch_assoc($result)) { ?>
+                        <?php while ($row = mysqli_fetch_assoc($result)) { // row gula table e bosai ?>
                             <tr>
                                 <td><?php echo $row["id"]; ?></td>
                                 <td><?php echo htmlspecialchars($row["turf"]); ?></td>
@@ -53,6 +54,7 @@ $result = mysqli_query($conn, $sql);
                                 <td><?php echo htmlspecialchars($row["payment"]); ?></td>
                                 <td><?php echo $row["created_at"]; ?></td>
                                 <td>
+                                    <!-- id diye bujhbe kon booking ta -->
                                     <a href="edit-booking.php?id=<?php echo $row["id"]; ?>" class="btn btn-sm">Edit</a>
                                     <a href="delete-booking.php?id=<?php echo $row["id"]; ?>" class="btn btn-sm btn-danger">Delete</a>
                                 </td>

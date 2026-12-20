@@ -20,8 +20,8 @@ $notFound = false;
 
 if (!$booking) {
     $notFound = true;
-} else if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // ekhon delete kori
+} else if ($_SERVER["REQUEST_METHOD"] == "POST") { // confirm chara delete kori na
+    // ekhon delete kori, WHERE id diye ekta booking
     $sql = "DELETE FROM bookings WHERE id = ?";
     $stmt = mysqli_prepare($conn, $sql);
     mysqli_stmt_bind_param($stmt, "i", $id);

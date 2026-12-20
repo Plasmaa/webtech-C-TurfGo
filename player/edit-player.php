@@ -7,7 +7,7 @@ if (isset($_POST["id"])) {
     $id = (int) $_POST["id"];
 }
 
-// age old data load kori
+// age old data load kori, WHERE id diye sudhu ei player
 $sql = "SELECT * FROM players WHERE id = ?";
 $stmt = mysqli_prepare($conn, $sql);
 mysqli_stmt_bind_param($stmt, "i", $id);
@@ -55,6 +55,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if (count($errors) == 0) {
         // update query, password ekhan theke change hobe na
+        // WHERE id na dile sob row change hoye jabe
         $sql = "UPDATE players SET name = ?, email = ?, phone = ?, sport = ? WHERE id = ?";
         $stmt = mysqli_prepare($conn, $sql);
         mysqli_stmt_bind_param($stmt, "ssssi", $name, $email, $phone, $sport, $id);
@@ -101,7 +102,9 @@ mysqli_close($conn);
             <?php } ?>
 
             <section class="card">
+                <!-- value te old data bosano ache -->
                 <form action="edit-player.php" method="POST">
+                    <!-- hidden id, update er somoy lagbe -->
                     <input type="hidden" name="id" value="<?php echo $id; ?>">
 
                     <div class="form-group">

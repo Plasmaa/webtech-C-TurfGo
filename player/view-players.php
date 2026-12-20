@@ -2,6 +2,7 @@
 // sob player list
 include "db.php";
 
+// password column ani nai, oita dekhabo na
 $sql = "SELECT id, name, email, phone, sport, created_at FROM players ORDER BY id DESC";
 $result = mysqli_query($conn, $sql);
 ?>
@@ -39,7 +40,7 @@ $result = mysqli_query($conn, $sql);
                         </tr>
                     </thead>
                     <tbody>
-                        <?php while ($row = mysqli_fetch_assoc($result)) { ?>
+                        <?php while ($row = mysqli_fetch_assoc($result)) { // ekta ekta row print kori ?>
                             <tr>
                                 <td><?php echo $row["id"]; ?></td>
                                 <td><?php echo htmlspecialchars($row["name"]); ?></td>
@@ -48,6 +49,7 @@ $result = mysqli_query($conn, $sql);
                                 <td><?php echo htmlspecialchars($row["sport"]); ?></td>
                                 <td><?php echo $row["created_at"]; ?></td>
                                 <td>
+                                    <!-- edit/delete e id pathai, oi row tai khulbe -->
                                     <a href="edit-player.php?id=<?php echo $row["id"]; ?>" class="btn btn-sm">Edit</a>
                                     <a href="delete-player.php?id=<?php echo $row["id"]; ?>" class="btn btn-sm btn-danger">Delete</a>
                                 </td>
