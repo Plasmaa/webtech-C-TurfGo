@@ -81,7 +81,7 @@ $loggedRole = isset($_SESSION['user_role']) ? ucfirst($_SESSION['user_role']) : 
                     <?php } else if ($searchRes !== "") { ?>
                         <div id="searchMsg" class="alert alert-success">
                             <?php echo htmlspecialchars($searchRes); ?>
-                            <a href="../player/book-turf.html">Book now &rarr;</a>
+                            <a href="../player/controllers/BookTurfIndexController.php">Book now &rarr;</a>
                         </div>
                     <?php } else { ?>
                         <div id="searchMsg" class="alert" hidden></div>
