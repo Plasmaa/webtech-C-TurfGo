@@ -169,13 +169,13 @@
     </div>
 
     <script>
-        // date picker: use ?date= if given, otherwise today
+        // date picker e ajker date bosai
         const dateBox = document.getElementById("book_date");
         const today = new Date().toISOString().split("T")[0];
         dateBox.min = today;
         dateBox.value = new URLSearchParams(window.location.search).get("date") || today;
 
-        // send the chosen date along with the slot to the booking form
+        // slot er sathe date tao pathai
         document.querySelectorAll(".slot-form").forEach(function (form) {
             form.addEventListener("submit", function () {
                 const hidden = document.createElement("input");

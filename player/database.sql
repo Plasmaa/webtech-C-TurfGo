@@ -1,11 +1,10 @@
 -- Player part by JISAN AL BANNA
--- TurfGo player part database
--- Import this file in phpMyAdmin
+-- phpMyAdmin e import korte hobe
 
 CREATE DATABASE IF NOT EXISTS turfgo_db;
 USE turfgo_db;
 
--- table 1: player registration info
+-- players table
 CREATE TABLE IF NOT EXISTS players (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -16,7 +15,7 @@ CREATE TABLE IF NOT EXISTS players (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- table 2: turf booking info
+-- bookings table
 CREATE TABLE IF NOT EXISTS bookings (
     id INT AUTO_INCREMENT PRIMARY KEY,
     turf VARCHAR(50) NOT NULL,

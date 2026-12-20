@@ -120,10 +120,10 @@
         const successBox = document.getElementById("successBox");
         const dateInput = document.getElementById("book_date");
 
-        // prevent past dates in date picker
+        // past date select kora jabe na
         dateInput.min = new Date().toISOString().split("T")[0];
 
-        // if we came from book-turf.html, fill turf/date/time from the URL
+        // book-turf theke ashle value gula URL theke bosbe
         const params = new URLSearchParams(window.location.search);
         if (params.get("turf")) document.getElementById("book_turf").value = params.get("turf");
         if (params.get("date")) dateInput.value = params.get("date");
@@ -223,11 +223,10 @@
             }
 
             if (!valid) {
-                // stop submit, show errors
                 e.preventDefault();
                 successBox.style.display = "none";
             }
-            // if valid, form submits to booking-process.php
+            // sob thik thakle php te submit hobe
         });
     </script>
 </body>

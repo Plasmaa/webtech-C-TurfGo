@@ -1,5 +1,5 @@
 <?php
-// delete one player, first ask confirm then delete
+// player delete
 include "db.php";
 
 $id = isset($_GET["id"]) ? (int) $_GET["id"] : 0;
@@ -7,7 +7,7 @@ if (isset($_POST["id"])) {
     $id = (int) $_POST["id"];
 }
 
-// load player info for showing in confirm page
+// confirm page e dekhanor jonno data
 $sql = "SELECT * FROM players WHERE id = ?";
 $stmt = mysqli_prepare($conn, $sql);
 mysqli_stmt_bind_param($stmt, "i", $id);
@@ -22,7 +22,7 @@ $notFound = false;
 if (!$player) {
     $notFound = true;
 } else if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // user pressed delete button, now delete from table
+    // delete button chaple ekhane delete hobe
     $sql = "DELETE FROM players WHERE id = ?";
     $stmt = mysqli_prepare($conn, $sql);
     mysqli_stmt_bind_param($stmt, "i", $id);

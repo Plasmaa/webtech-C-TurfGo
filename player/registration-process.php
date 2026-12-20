@@ -1,5 +1,5 @@
 <?php
-// this file receives data from registration.html form
+// registration form er data ekhane ashe
 include "db.php";
 
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
@@ -16,7 +16,7 @@ $sport = $_POST["sport"];
 
 $errors = array();
 
-// php validation (same rules as javascript validation)
+// php validation
 if ($name == "" || !preg_match("/^[A-Za-z\s]+$/", $name)) {
     $errors[] = "Name must contain only letters and spaces.";
 }
@@ -44,7 +44,7 @@ if (!in_array($sport, $sports)) {
 
 $success = false;
 if (count($errors) == 0) {
-    // hash password before saving, never save plain password
+    // password hash kore save korbo
     $hashed = password_hash($password, PASSWORD_DEFAULT);
 
     $sql = "INSERT INTO players (name, email, phone, password, sport) VALUES (?, ?, ?, ?, ?)";
@@ -54,7 +54,7 @@ if (count($errors) == 0) {
     if (mysqli_stmt_execute($stmt)) {
         $success = true;
     } else if (mysqli_errno($conn) == 1062) {
-        // 1062 = duplicate entry, email already used
+        // 1062 mane duplicate email
         $errors[] = "This email is already registered. Please login or use another email.";
     } else {
         $errors[] = "Registration failed. Please try again.";

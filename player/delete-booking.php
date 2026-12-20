@@ -1,5 +1,4 @@
 <?php
-// delete one booking, first ask confirm then delete
 include "db.php";
 
 $id = isset($_GET["id"]) ? (int) $_GET["id"] : 0;
@@ -7,7 +6,7 @@ if (isset($_POST["id"])) {
     $id = (int) $_POST["id"];
 }
 
-// load booking info for showing in confirm page
+// booking info load
 $sql = "SELECT * FROM bookings WHERE id = ?";
 $stmt = mysqli_prepare($conn, $sql);
 mysqli_stmt_bind_param($stmt, "i", $id);
@@ -22,7 +21,7 @@ $notFound = false;
 if (!$booking) {
     $notFound = true;
 } else if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // user pressed delete button, now delete from table
+    // ekhon delete kori
     $sql = "DELETE FROM bookings WHERE id = ?";
     $stmt = mysqli_prepare($conn, $sql);
     mysqli_stmt_bind_param($stmt, "i", $id);

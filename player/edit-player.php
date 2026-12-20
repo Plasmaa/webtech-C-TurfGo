@@ -1,14 +1,13 @@
 <?php
-// edit one player info
 include "db.php";
 
-// id comes from view-players.php edit link
+// edit link theke id ashe
 $id = isset($_GET["id"]) ? (int) $_GET["id"] : 0;
 if (isset($_POST["id"])) {
     $id = (int) $_POST["id"];
 }
 
-// first load old data of this player
+// age old data load kori
 $sql = "SELECT * FROM players WHERE id = ?";
 $stmt = mysqli_prepare($conn, $sql);
 mysqli_stmt_bind_param($stmt, "i", $id);
@@ -22,7 +21,6 @@ if (!$player) {
     exit();
 }
 
-// form values, first time old data, after submit posted data
 $name = $player["name"];
 $email = $player["email"];
 $phone = $player["phone"];
@@ -37,7 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $phone = trim($_POST["phone"]);
     $sport = $_POST["sport"];
 
-    // same php validation as registration
+    // validation (registration er motoi)
     if ($name == "" || !preg_match("/^[A-Za-z\s]+$/", $name)) {
         $errors[] = "Name must contain only letters and spaces.";
     }
@@ -56,7 +54,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     if (count($errors) == 0) {
-        // update query, password is not changed from here
+        // update query, password ekhan theke change hobe na
         $sql = "UPDATE players SET name = ?, email = ?, phone = ?, sport = ? WHERE id = ?";
         $stmt = mysqli_prepare($conn, $sql);
         mysqli_stmt_bind_param($stmt, "ssssi", $name, $email, $phone, $sport, $id);
@@ -64,7 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (mysqli_stmt_execute($stmt)) {
             $success = true;
         } else if (mysqli_errno($conn) == 1062) {
-            // another player already used this email
+            // email ta onno keu use kore felse
             $errors[] = "This email is already registered. Please use another email.";
         } else {
             $errors[] = "Update failed. Please try again.";

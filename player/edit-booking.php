@@ -1,14 +1,13 @@
 <?php
-// edit one booking info
+// booking edit
 include "db.php";
 
-// id comes from view-bookings.php edit link
 $id = isset($_GET["id"]) ? (int) $_GET["id"] : 0;
 if (isset($_POST["id"])) {
     $id = (int) $_POST["id"];
 }
 
-// first load old data of this booking
+// old booking data
 $sql = "SELECT * FROM bookings WHERE id = ?";
 $stmt = mysqli_prepare($conn, $sql);
 mysqli_stmt_bind_param($stmt, "i", $id);
@@ -22,7 +21,7 @@ if (!$booking) {
     exit();
 }
 
-// form values, first time old data, after submit posted data
+// form e old value bosbe
 $turf = $booking["turf"];
 $date = $booking["booking_date"];
 $start = $booking["start_time"];
@@ -43,7 +42,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $team = trim($_POST["team"]);
     $payment = isset($_POST["payment"]) ? $_POST["payment"] : "";
 
-    // same php validation as booking form
+    // validation check
     $turfs = array("Green Field", "Victory Turf", "Play Arena");
     if (!in_array($turf, $turfs)) {
         $errors[] = "Please select a turf ground.";
@@ -52,7 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($date == "") {
         $errors[] = "Please select a booking date.";
     } else if ($date < date("Y-m-d") && $date != $booking["booking_date"]) {
-        // old date can stay, but new date cannot be past date
+        // old date thakle problem nai, notun past date hobe na
         $errors[] = "Booking date cannot be in the past.";
     }
 
@@ -63,7 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($end == "") {
         $errors[] = "Please select an end time.";
     } else if ($start != "") {
-        // convert time to minutes for checking 1 hour gap
+        // 1 hour gap ache kina check
         $startParts = explode(":", $start);
         $endParts = explode(":", $end);
         $startMinutes = $startParts[0] * 60 + $startParts[1];
@@ -88,7 +87,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if (count($errors) == 0) {
         $players = (int) $players;
-        // update query for this booking id
+        // update query
         $sql = "UPDATE bookings SET turf = ?, booking_date = ?, start_time = ?, end_time = ?, players = ?, team = ?, payment = ? WHERE id = ?";
         $stmt = mysqli_prepare($conn, $sql);
         mysqli_stmt_bind_param($stmt, "ssssissi", $turf, $date, $start, $end, $players, $team, $payment, $id);

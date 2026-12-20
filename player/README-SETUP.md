@@ -1,89 +1,64 @@
-# TurfGo Player Part - PHP + MySQL Setup
+# TurfGo - Player Part (JISAN AL BANNA)
 
-My part is the player section. Registration and slot booking forms now
-save data in MySQL database using PHP. Full CRUD is done for both
-tables: insert, view, update and delete.
+Amar part player section. Registration ar booking form er data
+PHP diye MySQL database e save hoy. 2 ta table ache - players
+ar bookings. Dui ta table ei insert, view, update, delete kora jay.
 
-## How to run (XAMPP)
+## Run korar niyom
 
-1. Open XAMPP Control Panel, start **Apache** and **MySQL**.
-2. Copy the full project folder into `C:\xampp\htdocs\` (example: `htdocs\TurfGo`).
-3. Open browser: `http://localhost/phpmyadmin`
-4. Click **Import**, choose `player/database.sql` file, click **Go**.
-   This creates database `turfgo_db` with 2 tables: `players` and `bookings`.
-5. Open: `http://localhost/TurfGo/player/registration.html`
-6. Fill the form and submit. Check phpMyAdmin > turfgo_db > players table,
-   new row should be there. Same way booking form data goes to `bookings` table.
+1. XAMPP Control Panel theke Apache ar MySQL start korte hobe.
+2. Project folder ta htdocs er vitore rakhte hobe.
+3. Browser e localhost/phpmyadmin khule Import theke
+   player/database.sql file ta import korle turfgo_db database
+   ar players, bookings table toiri hobe.
+4. Tarpor localhost theke player/dashboard.html khullei hobe.
+   Registration korle data players table e, booking korle
+   bookings table e jabe. phpMyAdmin e giye check kora jay.
 
-Note: database connection info is in `player/db.php`
-(host localhost, user root, password empty, database turfgo_db).
-This is default XAMPP setting.
+Database connection player/db.php te ache. Host localhost,
+user root, password nai (XAMPP er default), database turfgo_db.
 
-## Files I added / changed
+## Kon file e ki ache
 
-- `database.sql` - creates database and 2 tables.
-- `db.php` - connects PHP with MySQL using mysqli_connect().
-- `registration-process.php` - receives registration form data,
-  validates in PHP, then inserts into `players` table.
-- `booking-process.php` - receives booking form data,
-  validates in PHP, then inserts into `bookings` table.
-- `registration.html` / `booking-form.html` - form action and method="POST" added.
-  JavaScript validation is still there. If JS validation passes, form
-  submits to PHP file. If not, it stops and shows error.
-- `view-players.php` - SELECT query diye sob player table akare dekha jay.
-  Password column dekha jay na. Prottek row te Edit ar Delete link ache.
-- `edit-player.php` - id diye ekjon player er data form e load hoy,
-  change kore submit korle UPDATE query diye save hoy.
-  Password ekhan theke change hoy na.
-- `delete-player.php` - age confirm page ashe, Yes Delete chaple
-  DELETE query diye row delete hoy. Vul click e delete hobe na.
-- `view-bookings.php` / `edit-booking.php` / `delete-booking.php` -
-  same kaj bookings table er jonno.
-- Dashboard sidebar e View Players ar View Bookings link add kora ache.
+- database.sql - database ar 2 ta table bananor SQL
+- db.php - mysqli_connect diye database connection
+- registration-process.php - registration form er data niye
+  validation kore players table e insert kore
+- booking-process.php - same kaj booking er jonno
+- view-players.php / view-bookings.php - SELECT kore table akare
+  data dekhay, prottek row te Edit ar Delete link ache
+- edit-player.php / edit-booking.php - id diye old data form e
+  load hoy, change kore submit korle UPDATE hoy
+- delete-player.php / delete-booking.php - age confirm page
+  ashe, Yes Delete chaple DELETE hoy
 
-## Validation rules (JS + PHP both)
+## Validation
 
-Registration:
-- Name: only letters and spaces
-- Email: valid email format, and unique in database
-- Phone: 11 digits, starts with 01, third digit 3-9 (example 01712345678)
-- Password: minimum 8 characters, 1 uppercase letter, 1 number
-- Confirm password: must match with password
-- Sport: must select Football / Cricket / Badminton
+JavaScript eo validation ache, PHP teo same validation ache.
+JS validation user ke taratari error dekhay, kintu keu JS off
+kore dile ba HTML change korle vul data dhuke jete pare.
+Tai server side e PHP diyeo check kori, eitai main.
 
-Booking:
-- Turf: must select Green Field / Victory Turf / Play Arena
-- Date: required, cannot be past date
-- Start time and end time: required, end time minimum 1 hour after start time
-- Number of players: between 10 and 22
-- Team name: required
-- Payment: bKash / Nagad / Cash
+Registration: name e sudhu letter, valid email (unique),
+phone 11 digit 01 diye suru, password kompokkhe 8 character
+1 ta boro hater letter ar 1 ta number shoho, confirm password
+match korte hobe, sport select korte hobe.
 
-Why validation in both places? JavaScript validation is for user,
-quick error show kore. But user can turn off JavaScript or change HTML,
-so PHP validation is main protection. Tai server side eo same check kori.
+Booking: turf select, past date hobe na, end time start time
+er kompokkhe 1 hour pore, player 10 theke 22 jon, team name
+lagbei, payment bKash/Nagad/Cash.
 
-## Defense e jodi jiggesh kore
+## Defense e jiggesh korle
 
-- **Prepared statement ki?** SQL query te `?` diye jayga rakhi, pore
-  bind_param diye data bosai. Data kokhono SQL code hishebe run hoy na,
-  tai SQL injection hobe na. Example: keu name field e `' OR 1=1 --`
-  likhleo oita just text hishebe save hobe, query vangbe na.
-- **Password plain save kori nai.** password_hash() diye hash kore save kori,
-  tai database dekhleo asol password bujha jabe na.
-- **Email UNIQUE keno?** Ek email diye duibar registration jeno na hoy.
-  Duplicate email dile error message dekhabe.
-- **2 ta table keno?** players table e player er account info,
-  bookings table e booking info. Dui ta alada kaj, tai alada table.
-- **$_POST ki?** Form method="POST" diye pathano data PHP te $_POST diye pai.
-- **CRUD ki?** Create, Read, Update, Delete. Amar part e 4 tai ache:
-  form theke INSERT (create), view page e SELECT (read),
-  edit page e UPDATE, delete page e DELETE.
-- **Edit flow kivabe kaj kore?** View page er Edit link e id jay
-  (edit-player.php?id=1). PHP oi id diye SELECT kore data form e bosay.
-  Submit korle same validation check kore UPDATE query chole.
-  WHERE id = ? na dile sob row update hoye jeto, tai WHERE important.
-- **Delete e confirm page keno?** Direct delete link thakle vul click ei
-  data chole jeto. Tai age confirm page, pore POST diye delete kori.
-- **Edit e password nai keno?** Password hash kora thake, original ta
-  dekha jay na. Tai edit page e shudhu name, email, phone, sport ache.
+- Prepared statement: query te ? diye jayga rakhi, bind_param
+  diye data bosai. Data SQL code hishebe run hoy na, tai
+  SQL injection hobe na.
+- Password plain save kori nai, password_hash() diye hash
+  kore save kori.
+- Email UNIQUE, tai ek email diye duibar registration hobe na.
+- CRUD mane Create, Read, Update, Delete. Amar part e
+  INSERT, SELECT, UPDATE, DELETE 4 tai ache.
+- Edit e WHERE id = ? na dile sob row update hoye jeto.
+- Delete e confirm page ache jeno vul click e data na jay.
+- Edit page e password nai, karon password hash kora thake,
+  original ta dekha jay na.

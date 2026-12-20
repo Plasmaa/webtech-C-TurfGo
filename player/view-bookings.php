@@ -1,5 +1,4 @@
 <?php
-// show all bookings from database table
 include "db.php";
 
 $sql = "SELECT * FROM bookings ORDER BY id DESC";

@@ -1,5 +1,4 @@
 <?php
-// this file receives data from booking-form.html form
 include "db.php";
 
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
@@ -17,7 +16,7 @@ $payment = isset($_POST["payment"]) ? $_POST["payment"] : "";
 
 $errors = array();
 
-// php validation (same rules as javascript validation)
+// validation check
 $turfs = array("Green Field", "Victory Turf", "Play Arena");
 if (!in_array($turf, $turfs)) {
     $errors[] = "Please select a turf ground.";
@@ -36,12 +35,12 @@ if ($start == "") {
 if ($end == "") {
     $errors[] = "Please select an end time.";
 } else if ($start != "") {
-    // convert time to minutes for checking 1 hour gap
-    $startParts = explode(":", $start);
-    $endParts = explode(":", $end);
-    $startMinutes = $startParts[0] * 60 + $startParts[1];
-    $endMinutes = $endParts[0] * 60 + $endParts[1];
-    if ($endMinutes - $startMinutes < 60) {
+    // time ke minute e convert kore check
+    $sParts = explode(":", $start);
+    $eParts = explode(":", $end);
+    $startMin = $sParts[0] * 60 + $sParts[1];
+    $endMin = $eParts[0] * 60 + $eParts[1];
+    if ($endMin - $startMin < 60) {
         $errors[] = "End time must be at least 1 hour after start time.";
     }
 }

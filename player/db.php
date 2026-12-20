@@ -1,11 +1,11 @@
 <?php
-// database connection for player part
+// database connection
 $host = "localhost";
 $user = "root";
 $pass = "";
 $dbname = "turfgo_db";
 
-// turn off exception mode so we can check errors ourselves
+// error check nije korbo tai exception off
 mysqli_report(MYSQLI_REPORT_OFF);
 
 $conn = mysqli_connect($host, $user, $pass, $dbname);

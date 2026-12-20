@@ -1,5 +1,5 @@
 <?php
-// show all players from database table
+// sob player list
 include "db.php";
 
 $sql = "SELECT id, name, email, phone, sport, created_at FROM players ORDER BY id DESC";
