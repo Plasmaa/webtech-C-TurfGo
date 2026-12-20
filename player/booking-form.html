@@ -17,6 +17,8 @@
                 <a href="my-bookings.html">My Bookings</a>
                 <a href="registration.html">Registration</a>
                 <a href="booking-form.html" class="active">Slot Booking</a>
+                <a href="view-players.php">View Players</a>
+                <a href="view-bookings.php">View Bookings</a>
                 <a href="find-opponent.html">Find Opponent</a>
                 <a href="review-feedback.html">Review & Feedback</a>
                 <a href="profile.html">Profile</a>
@@ -41,12 +43,12 @@
                 </div>
 
                 <div id="successBox" class="alert alert-success" style="display: none;">
-                    Booking submitted successfully! <a href="my-bookings.html" style="text-decoration: underline;">View My Bookings</a>
+                    Booking submitted successfully! <a href="view-bookings.php" style="text-decoration: underline;">View My Bookings</a>
                 </div>
 
                 <section class="card">
                     <h3 class="card-title">Turf Slot Booking Form</h3>
-                    <form id="bookingForm" novalidate>
+                    <form id="bookingForm" action="booking-process.php" method="POST" novalidate>
                         <div class="form-group">
                             <label for="book_turf">Turf Name <span style="color: #dc2626;">*</span></label>
                             <select id="book_turf" name="turf">
@@ -108,7 +110,7 @@
                     </form>
                 </section>
 
-                <footer class="empty-state">&copy; 2026 TurfGo - Player Portal.</footer>
+                <footer class="empty-state">&copy; 2026 TurfGo - Player Portal | Player part by JISAN AL BANNA</footer>
             </main>
         </div>
     </div>
@@ -120,6 +122,13 @@
 
         // prevent past dates in date picker
         dateInput.min = new Date().toISOString().split("T")[0];
+
+        // if we came from book-turf.html, fill turf/date/time from the URL
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("turf")) document.getElementById("book_turf").value = params.get("turf");
+        if (params.get("date")) dateInput.value = params.get("date");
+        if (params.get("start_time")) document.getElementById("book_start").value = params.get("start_time");
+        if (params.get("end_time")) document.getElementById("book_end").value = params.get("end_time");
 
         function showError(inputEl, errId, message) {
             const errEl = document.getElementById(errId);
@@ -140,7 +149,6 @@
         }
 
         bookingForm.addEventListener("submit", function (e) {
-            e.preventDefault();
             let valid = true;
 
             const turfEl = document.getElementById("book_turf");
@@ -214,15 +222,12 @@
                 showValid(null, "err-payment");
             }
 
-            if (valid) {
-                successBox.style.display = "block";
-                bookingForm.reset();
-                [turfEl, dateInput, startEl, endEl, playersEl, teamEl].forEach(function (el) {
-                    el.style.borderColor = "";
-                });
-            } else {
+            if (!valid) {
+                // stop submit, show errors
+                e.preventDefault();
                 successBox.style.display = "none";
             }
+            // if valid, form submits to booking-process.php
         });
     </script>
 </body>

@@ -17,6 +17,8 @@
                 <a href="my-bookings.html">My Bookings</a>
                 <a href="registration.html" class="active">Registration</a>
                 <a href="booking-form.html">Slot Booking</a>
+                <a href="view-players.php">View Players</a>
+                <a href="view-bookings.php">View Bookings</a>
                 <a href="find-opponent.html">Find Opponent</a>
                 <a href="review-feedback.html">Review & Feedback</a>
                 <a href="profile.html">Profile</a>
@@ -46,7 +48,7 @@
 
                 <section class="card">
                     <h3 class="card-title">Player Registration Form</h3>
-                    <form id="registrationForm" novalidate>
+                    <form id="registrationForm" action="registration-process.php" method="POST" novalidate>
                         <div class="form-group">
                             <label for="reg_name">Full Name <span style="color: #dc2626;">*</span></label>
                             <input type="text" id="reg_name" name="name" placeholder="e.g. JISAN AL BANNA">
@@ -96,7 +98,7 @@
                     <p>Already have an account? <a href="../login.html" style="color: var(--primary); font-weight: 600;">Login here &raquo;</a></p>
                 </section>
 
-                <footer class="empty-state">&copy; 2026 TurfGo - Player Portal.</footer>
+                <footer class="empty-state">&copy; 2026 TurfGo - Player Portal | Player part by JISAN AL BANNA</footer>
             </main>
         </div>
     </div>
@@ -119,7 +121,6 @@
         }
 
         form.addEventListener("submit", function (e) {
-            e.preventDefault();
             let valid = true;
 
             const nameEl = document.getElementById("reg_name");
@@ -175,15 +176,12 @@
                 showValid(sportEl, "err-sport");
             }
 
-            if (valid) {
-                successBox.style.display = "block";
-                form.reset();
-                [nameEl, emailEl, phoneEl, passEl, confirmEl, sportEl].forEach(function (el) {
-                    el.style.borderColor = "";
-                });
-            } else {
+            if (!valid) {
+                // stop submit, show errors
+                e.preventDefault();
                 successBox.style.display = "none";
             }
+            // if valid, form submits to registration-process.php
         });
     </script>
 </body>
